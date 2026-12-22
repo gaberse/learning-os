@@ -1,0 +1,11 @@
+# Learning OS — Foundation v0.1
+Estado: borrador de arquitectura, 2026-12-22. No hay aplicación implementada.
+
+Documentación en español, identificadores técnicos en inglés. Este paquete inicia el repositorio de documentación; no sustituye las pruebas de concepto.
+
+- [PRD](docs/PRD.md)
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Metodología](docs/LEARNING.md)
+- [Calidad y seguridad](docs/QUALITY.md)
+- [ADR móvil](docs/adr/0001-mobile-framework.md)
+- [ADR integración IA](docs/adr/0002-ai-access.md)
