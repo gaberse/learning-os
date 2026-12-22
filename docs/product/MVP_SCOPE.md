@@ -1,6 +1,6 @@
 # Alcance y secuencia del MVP
 
-El MVP incluye los diez módulos con alcance mínimo e implementación incremental. La prioridad es web de escritorio y web adaptable con experiencia local-first. Las aprobaciones y asuntos pendientes se registran en las [decisiones de producto](PRODUCT_DECISIONS.md). Los detalles de requisitos y aceptación se trabajarán en [LOS-004](https://github.com/gaberse/learning-os/issues/4).
+El MVP incluye los diez módulos con alcance mínimo e implementación incremental. La prioridad es web de escritorio y web adaptable con experiencia local-first. Las aprobaciones y asuntos pendientes se registran en las [decisiones de producto](PRODUCT_DECISIONS.md). La [SRS](../requirements/SRS.md) detalla los requisitos derivados y escenarios de aceptación.
 
 | ID | Módulo | Alcance funcional mínimo |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ El grado de certeza de una fecha distingue plazos confirmados, ventanas estimada
 
 ## Secuencia de entrega
 
-1. **Primer incremento vertical.** Partir de un paquete con fuentes autorizadas. Obtener una unidad de aprendizaje mediante el recorrido manual, validar esquema y referencias, publicar la revisión en el cuaderno, consultarla, realizar una práctica y comprobar que su evidencia persiste al reabrir la sesión. El estado de la unidad y la evidencia de aprendizaje se comprueban por separado.
+1. **Primer incremento vertical.** Partir de un paquete con fuentes autorizadas. Obtener una unidad de aprendizaje mediante el recorrido manual, validar esquema y referencias, revisarla y aprobarla explícitamente antes de publicarla en el cuaderno. Consultarla, realizar una práctica y comprobar que su evidencia persiste al reabrir la sesión. El estado de la unidad y la evidencia de aprendizaje se comprueban por separado.
 2. **Completar el MVP.** Ampliar el recorrido hasta el mínimo de M01–M10, incluida tutoría manual, gestión académica, portabilidad e interfaz bilingüe. Esta secuencia orienta el alcance. La priorización detallada y la línea base de implementación siguen su proceso de aprobación en [LOS-013](https://github.com/gaberse/learning-os/issues/13).
 3. **Incrementos posteriores.** Aplicaciones móviles React Native. Su entrega depende de la evaluación técnica correspondiente.
 

@@ -9,6 +9,7 @@ Documentación en español, identificadores técnicos en inglés. Este paquete i
 - [Decisiones de producto aprobadas](docs/product/PRODUCT_DECISIONS.md)
 - [Alcance y secuencia del MVP](docs/product/MVP_SCOPE.md)
 - [Métricas aprobadas del producto y del piloto](docs/product/SUCCESS_METRICS.md)
+- [Especificación de requisitos de software](docs/requirements/SRS.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Metodología](docs/LEARNING.md)
 - [Calidad y seguridad](docs/QUALITY.md)
