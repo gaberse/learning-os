@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Transformar fuentes educativas en conocimiento personal consultable, practicable y portable. Consulta la [visión, usuarios y recorrido](product/PRODUCT_VISION.md), las [decisiones de producto aprobadas](product/PRODUCT_DECISIONS.md), el [alcance y secuencia del MVP](product/MVP_SCOPE.md) y las [métricas propuestas del piloto](product/SUCCESS_METRICS.md).
+Transformar fuentes educativas en conocimiento personal consultable, practicable y portable. Consulta la [visión, usuarios y recorrido](product/PRODUCT_VISION.md), las [decisiones de producto aprobadas](product/PRODUCT_DECISIONS.md), el [alcance y secuencia del MVP](product/MVP_SCOPE.md) y las [métricas aprobadas del producto y del piloto](product/SUCCESS_METRICS.md).
 
 ## Requisitos de Foundation v0.1
 

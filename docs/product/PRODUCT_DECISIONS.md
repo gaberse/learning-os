@@ -12,4 +12,8 @@ La Product Owner aprobó PDR-001 a PDR-007 para [LOS-002](https://github.com/gab
 | PDR-006 | Diseñar una aplicación personal con posibilidad de distribución a otras personas, espacios independientes, aislamiento y portabilidad. | Licencia, modelo comercial y mecanismo de distribución. |
 | PDR-007 | Ofrecer interfaz en español e inglés desde el MVP y distinguir el idioma de interfaz, el de la fuente y el preferido para aprender. | Estrategia de localización y herramientas. |
 
-Las definiciones funcionales mínimas están en el [alcance del MVP](MVP_SCOPE.md). Las [metas numéricas del piloto](SUCCESS_METRICS.md) siguen propuestas.
+Las definiciones funcionales mínimas están en el [alcance del MVP](MVP_SCOPE.md).
+
+## Aprobación de las métricas
+
+La Product Owner aprobó explícitamente KPI-001 a KPI-010 para LOS-002. Aprobó Weekly Demonstrated Learning (WDL) como métrica principal del producto y dispuso establecer líneas base para WDL y eficiencia de estudio antes de fijar metas numéricas. Los métodos de cálculo siguen sujetos a especificación. Consulta el [registro canónico de métricas](SUCCESS_METRICS.md).
