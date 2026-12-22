@@ -22,6 +22,12 @@ Selecciona verificaciones en función del alcance y los [escenarios de calidad](
 
 Registra el comando o procedimiento, el entorno cuando afecte el resultado y el resultado observado. Marca el trabajo como **propuesto** mientras se evalúa, **implementado** cuando el cambio existe y **verificado** cuando hay evidencia de que cumple el criterio. Registra por separado las comprobaciones fallidas, pendientes o inaplicables y su motivo.
 
+Identifica el commit evaluado con su SHA o enlaza una revisión inmutable del diff. Tras cualquier cambio que pueda afectar un resultado previo, vuelve a ejecutar las comprobaciones afectadas sobre la nueva revisión y actualiza la evidencia en la issue o el PR.
+
+### Automatización futura
+
+Queda pendiente configurar verificaciones automatizadas de documentación, enlaces y exposición de secretos. Define su alcance y herramientas en una issue de seguimiento antes de incorporar un pipeline.
+
 ## Criterios de finalización
 
 - Cada criterio de aceptación tiene evidencia comprobable enlazada desde la issue o el PR.

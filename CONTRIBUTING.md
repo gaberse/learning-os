@@ -25,5 +25,6 @@ Usa Conventional Commits con la forma `<tipo>(<alcance opcional>): <resumen>`. M
 - Conserva las credenciales en variables de entorno o en un almacén de secretos autorizado. Usa valores ficticios en archivos de ejemplo.
 - Excluye secretos, cookies, credenciales, transcripciones privadas y datos académicos personales de commits, fixtures, logs, capturas y evidencias. Usa datos sintéticos.
 - Revisa archivos nuevos y el diff antes de publicar. Si se expone una credencial, notifícalo por un canal privado y revócala o rótala. Acuerda la remediación del historial con la persona responsable del repositorio.
+- Si una prueba futura requiere un certificado público o un fixture sintético en un formato excluido, justifica su inclusión en el PR y usa una excepción limitada a ese archivo tras verificar su contenido.
 
 Consulta los [estándares de ingeniería](docs/engineering/ENGINEERING_STANDARDS.md), la [guía para agentes](AGENTS.md) y los [escenarios de calidad y seguridad](docs/QUALITY.md).

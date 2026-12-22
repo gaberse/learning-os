@@ -3,6 +3,7 @@ Estado: borrador de arquitectura, 2026-12-22. No hay aplicación implementada.
 
 Documentación en español, identificadores técnicos en inglés. Este paquete inicia el repositorio de documentación; no sustituye las pruebas de concepto.
 
+- [Contexto del producto](docs/PROJECT_CONTEXT.md)
 - [PRD](docs/PRD.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Metodología](docs/LEARNING.md)

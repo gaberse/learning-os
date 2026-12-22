@@ -2,11 +2,12 @@
 
 Estas reglas se aplican a todo el repositorio y a cualquier agente de desarrollo.
 
-## Antes de editar
+## Inicio de sesión
 
-1. Lee la issue en GitHub, sus dependencias y criterios de aceptación. Consulta el [README](README.md), los documentos de dominio y los ADR que afecten al cambio.
-2. Inspecciona el estado de Git, conserva cambios ajenos y trabaja en una rama corta. Sigue la [guía de contribución](CONTRIBUTING.md) para ramas, commits y PR.
-3. Mantén el cambio dentro de la issue. Si encuentras una contradicción que cambia el alcance o una decisión aprobada, regístrala en la revisión y resuélvela con la persona responsable antes de implementar la parte afectada.
+1. Recupera la issue, sus criterios, el estado de sus dependencias y el último traspaso en la issue o el PR asociado. Usa GitHub como fuente del estado del trabajo.
+2. Comprueba la rama, la revisión actual, los cambios locales y la relación con la rama remota. Conserva cambios ajenos y continúa en la rama de la issue si existe. Sigue la [guía de contribución](CONTRIBUTING.md).
+3. Lee el [contexto del producto](docs/PROJECT_CONTEXT.md), el [README](README.md), los documentos de dominio y los ADR aplicables.
+4. Mantén el cambio dentro de la issue. Si encuentras una contradicción que cambia el alcance o una decisión aprobada, regístrala en la revisión y resuélvela con la persona responsable antes de implementar la parte afectada.
 
 ## Límites arquitectónicos
 
@@ -21,5 +22,11 @@ Estas reglas se aplican a todo el repositorio y a cualquier agente de desarrollo
 - Ejecuta las verificaciones pertinentes y registra qué comprobaste, cómo y con qué resultado. Cuando una prueba falle, quede pendiente o resulte inaplicable, registra el motivo. Usa los [estándares de ingeniería](docs/engineering/ENGINEERING_STANDARDS.md#pruebas-y-evidencia) y [los escenarios de calidad](docs/QUALITY.md).
 - Usa datos sintéticos para ejemplos, pruebas y evidencias. Mantén secretos, credenciales y material académico privado fuera de archivos versionados, logs, capturas e issues.
 - Distingue propuestas, cambios implementados y resultados verificados. Solicita autorización antes de hacer push, merge o cerrar issues.
+
+## Cierre de sesión
+
+Antes de terminar o transferir el trabajo, registra el traspaso en el PR asociado o en la issue si aún no hay PR. Incluye la rama y la revisión evaluada, los cambios y su estado, las verificaciones con resultados y enlaces a evidencia, las decisiones tomadas o pendientes, los bloqueos y la siguiente acción concreta.
+
+Si falta acceso o autorización para publicar, deja el traspaso listo en la respuesta de cierre e indica que sigue pendiente de registrar en GitHub. Conserva el historial del trabajo en la issue o el PR.
 
 Escribe la documentación en español y conserva los identificadores técnicos en inglés.

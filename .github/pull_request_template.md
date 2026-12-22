@@ -12,7 +12,9 @@ Refs #<!-- número -->
 
 ## Verificaciones
 
-<!-- Indica comandos o procedimientos, resultados y motivo de cualquier verificación pendiente, fallida o inaplicable. -->
+- Revisión evaluada <!-- SHA del commit o enlace a una revisión inmutable del diff -->
+
+<!-- Indica comandos o procedimientos, resultados y motivo de cualquier verificación pendiente, fallida o inaplicable. Tras cambios relevantes, repite las comprobaciones afectadas y actualiza la revisión y su evidencia. -->
 
 ## Decisiones y efectos
 
