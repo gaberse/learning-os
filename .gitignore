@@ -1,0 +1,14 @@
+# Archivos locales con valores de entorno
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Metadatos locales
+.DS_Store
+
+# Formatos que pueden contener claves privadas o credenciales
+*.pem
+*.key
+*.p12
+*.pfx
