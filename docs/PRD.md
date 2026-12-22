@@ -1,7 +1,13 @@
-# Product Requirements Document — v0.1
+# Product Requirements Document — v0.2
+
 ## Objetivo
-Transformar fuentes educativas en conocimiento personal consultable, practicable y portable. El último ciclo ISIL será el piloto, no una dependencia del producto.
-## Requisitos acordados
+
+Transformar fuentes educativas en conocimiento personal consultable, practicable y portable. Consulta la [visión, usuarios y recorrido](product/PRODUCT_VISION.md), las [decisiones de producto aprobadas](product/PRODUCT_DECISIONS.md), el [alcance y secuencia del MVP](product/MVP_SCOPE.md) y las [métricas aprobadas del producto y del piloto](product/SUCCESS_METRICS.md).
+
+## Requisitos de Foundation v0.1
+
+Se conserva el texto e identificador de la línea base. El registro de cambios indica cómo las decisiones de v0.2 precisan su aplicación. La especificación integral, prioridades y pruebas de aceptación se desarrollarán en [LOS-004](https://github.com/gaberse/learning-os/issues/4).
+
 - FR-01: cuaderno por sesión, con apuntes estructurados, fuentes, explicaciones y anotaciones personales.
 - FR-02: biblioteca de conceptos relacionados, búsqueda y navegación.
 - FR-03: recuperación activa, ejercicios, repasos y evidencia de dominio, independientes del estado de procesamiento.
@@ -10,9 +16,19 @@ Transformar fuentes educativas en conocimiento personal consultable, practicable
 - FR-06: exportación abierta de apuntes y progreso, con respaldo de fuentes autorizado.
 - FR-07: espacios personales aislados, institución y periodo opcionales.
 - FR-08: experiencia web React y aplicación móvil React Native como dirección propuesta.
-## MVP propuesto
-Importar material local, registrar fuentes, importar unidad JSON validada, navegar cuaderno, buscar, practicar tarjetas, conservar progreso y exportar respaldo. Probar tres sesiones reales. Integración MCP en prueba de concepto paralela; no prometer acceso directo a suscripciones hasta confirmar elegibilidad.
-## Fuera del primer incremento
-Sincronización automática universal, colaboración en tiempo real, marketplace, agentes autónomos, publicación en tiendas.
-## Éxito del piloto
-Tres sesiones con el mismo esquema, enlaces verificables, importación repetida sin duplicados, notas consultables offline tras descarga y evidencia de aprendizaje registrada por separado. Umbrales cuantitativos de aprendizaje pendientes de acordar.
+
+## Registro de cambios de alcance de v0.2
+
+[LOS-002](https://github.com/gaberse/learning-os/issues/2) incorpora las decisiones aprobadas PDR-001 a PDR-007. Los módulos M01–M10 son referencias de alcance de producto. El desglose en requisitos adicionales y criterios verificables queda para LOS-004.
+
+| Referencia existente | Aplicación en v0.2 | Trazabilidad |
+| --- | --- | --- |
+| FR-01 | El cuaderno conserva las revisiones generadas y una copia personal editable. | PDR-002, M04 |
+| FR-02 | Se conserva la biblioteca de conceptos y su navegación desde el cuaderno. | M05 |
+| FR-03 | Se conserva la evidencia de aprendizaje independiente del procesamiento y se aplica al primer recorrido vertical. | M06 |
+| FR-04 | La gestión académica es obligatoria en el MVP. Se precisan las reglas configurables y la distinción entre fechas y estados de entrega. | PDR-005, M08 |
+| FR-05 | Se conserva el flujo manual. La tutoría contextual amplía el alcance de IA durante el estudio. | PDR-004, M03, M07, ADR-0002 |
+| FR-06 | Se conserva la exportación abierta. Se explicita la restauración como parte del alcance de portabilidad. | PDR-006, M09 |
+| FR-07 | Se explicita el soporte de espacios académicos y autodirigidos desde el primer uso y el aislamiento entre espacios. | PDR-001, PDR-006, M01 |
+| FR-08 | La dirección tecnológica histórica sigue propuesta. Se precisa el orden de entrega: web de escritorio y web adaptable en el MVP, aplicaciones móviles en incrementos posteriores. | PDR-003, ADR-0001 |
+| Alcance adicional | Interfaz en español e inglés desde el MVP. El idioma de la interfaz, el de la fuente y el de aprendizaje son independientes. | PDR-007, M10 |
