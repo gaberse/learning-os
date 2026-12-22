@@ -4,7 +4,11 @@ Estado: borrador de arquitectura, 2026-12-22. No hay aplicación implementada.
 Documentación en español, identificadores técnicos en inglés. Este paquete inicia el repositorio de documentación; no sustituye las pruebas de concepto.
 
 - [Contexto del producto](docs/PROJECT_CONTEXT.md)
-- [PRD](docs/PRD.md)
+- [PRD v0.2 e índice de producto](docs/PRD.md)
+- [Visión, usuarios y recorrido de aprendizaje](docs/product/PRODUCT_VISION.md)
+- [Decisiones de producto aprobadas](docs/product/PRODUCT_DECISIONS.md)
+- [Alcance y secuencia del MVP](docs/product/MVP_SCOPE.md)
+- [Métricas propuestas del piloto](docs/product/SUCCESS_METRICS.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Metodología](docs/LEARNING.md)
 - [Calidad y seguridad](docs/QUALITY.md)

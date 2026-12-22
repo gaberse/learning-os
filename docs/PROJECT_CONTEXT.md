@@ -16,7 +16,7 @@ Transformar material educativo en conocimiento que el estudiante pueda comprende
 
 ## Referencias canónicas
 
-- [PRD y alcance del piloto](PRD.md)
+- [PRD y documentación de producto](PRD.md)
 - [Metodología de aprendizaje](LEARNING.md)
 - [Arquitectura](ARCHITECTURE.md), [ADR de cliente móvil](adr/0001-mobile-framework.md) y [ADR de acceso a IA](adr/0002-ai-access.md)
 - [Calidad, seguridad y validación](QUALITY.md)
