@@ -1,0 +1,5 @@
+# Archivos locales con valores de entorno
+.env
+.env.*
+!.env.example
+!.env.*.example
