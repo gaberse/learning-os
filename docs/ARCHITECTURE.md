@@ -1,6 +1,6 @@
 # Arquitectura lógica de Learning OS
 
-**Estado.** LOS-006 formaliza las decisiones AW-01 a AW-09 aprobadas por la Product Owner en el Architecture Workshop. Esta documentación está pendiente de revisión independiente. La consolidación de la arquitectura técnica y la priorización se mantienen en [LOS-013](https://github.com/gaberse/learning-os/issues/13).
+**Estado.** LOS-006 formaliza las decisiones AW-01 a AW-09 aprobadas por la Product Owner en el Architecture Workshop. La documentación de LOS-006 fue aprobada en la segunda revisión independiente de Arquitectura y Producto. La aprobación de la arquitectura técnica definitiva y la priorización se mantienen en [LOS-013](https://github.com/gaberse/learning-os/issues/13).
 
 La arquitectura usa la [SRS v0.3](requirements/SRS.md) y el [modelo de dominio](domain/DOMAIN_MODEL.md) como fuentes canónicas. Su baseline de referencia es `6eb4626d28fe598e78bd4577fec6bb6aced775da`. Los artefactos de [PRD](PRD.md), [producto](product/MVP_SCOPE.md), [metodología](LEARNING.md) y [calidad](QUALITY.md) mantienen sus propios requisitos y verificaciones.
 

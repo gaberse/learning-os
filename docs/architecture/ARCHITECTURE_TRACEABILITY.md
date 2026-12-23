@@ -43,7 +43,7 @@ La vista histórica web/móvil y gateway se sustituye por las vistas base y cond
 | Show manual import and optional MCP flows, including offline limitations. | [Procesamiento manual](CRITICAL_FLOWS.md#procesamiento-manual-y-publicación), [variante MCP](CRITICAL_FLOWS.md#variante-mcp-condicional) y recorrido offline. |
 | Record trust boundaries, threats, mitigations and open decisions. | [TB-01 a TB-07 y matriz de amenazas](TRUST_BOUNDARIES.md), [decisiones AW](ARCHITECTURE_DECISIONS.md) y [pendientes](#decisiones-pendientes). |
 
-La Definition of Done exige evidencia enlazada, documentación revisada con preguntas abiertas registradas y verificación de criterios antes del cierre. La revisión independiente y el cierre de la issue quedan pendientes.
+La Definition of Done exige evidencia enlazada, documentación revisada con preguntas abiertas registradas y verificación de criterios antes del cierre. La segunda revisión independiente de Arquitectura y Producto aprobó la evidencia documental de los tres criterios. El cierre y su evidencia se registran en la issue.
 
 ## Matriz de remediación de revisión independiente
 
