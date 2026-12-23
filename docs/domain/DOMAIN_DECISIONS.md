@@ -1,0 +1,30 @@
+# Decisiones de dominio aprobadas
+
+Registro canónico de las 22 decisiones aprobadas por la Product Owner en el taller de [LOS-005](https://github.com/gaberse/learning-os/issues/5). La aprobación cubre la semántica de dominio descrita aquí. El [registro de posibles cambios](DOMAIN_TRACEABILITY.md#posibles-cambios-de-requisitos) delimita lo que aún requiere revisión contra la SRS v0.2.
+
+| ID | Decisión aprobada |
+| --- | --- |
+| D01.1 | La jerarquía es Workspace → Course → Session para educación formal, aprendizaje autodirigido y desarrollo profesional. Institución y período académico son opcionales. |
+| D01.2 | Los cursos del mismo workspace pueden compartir conceptos preservando contexto, fuentes y evidencia. Coincidir por nombre no establece identidad conceptual. Demostrar dominio en un contexto no demuestra transferencia a otro. |
+| D01.3 | El sistema puede proponer equivalencias, sinónimos, traducciones y relaciones conceptuales. El estudiante confirma o rechaza equivalencias propuestas. Se preservan procedencia e historial. |
+| D02.1 | Una fuente puede reutilizarse en varios cursos y sesiones de su workspace. Preserva identidad lógica, procedencia y contexto de uso, independientemente de su almacenamiento físico. |
+| D02.2 | La fuente tiene identidad estable e historial de versiones. Contenido y evidencia pueden señalar la versión exacta usada. Conservar contenido histórico depende de permisos y disponibilidad. Una referencia externa no asegura disponibilidad ni respaldo. |
+| D02.3 | Una afirmación relevante que requiere sustento puede vincularse a varias fuentes, versiones y localizadores disponibles. Si el respaldo es insuficiente permanece sin verificar. Taxonomía y protocolo semántico siguen pendientes. |
+| D03.1 | La unidad conserva identidad aunque cambie el proveedor de IA. Un nuevo resultado puede generar una revisión candidata con procedencia, fuentes y metodología. No sustituye la publicación vigente sin aprobación explícita. |
+| D03.2 | Una sesión puede tener cero o varias unidades. Cada unidad tiene una sesión de origen y puede relacionarse con otras sesiones por conceptos compartidos. |
+| D03.3 | Distinguir ProcessingAttempt, CandidateRevision y CurrentPublication. Intentos fallidos, inválidos, abandonados o rechazados no sustituyen una publicación anterior. Preservar historial según retención y autorización. Aplicar validación obligatoria y revisión humana tanto a publicación completa como parcial. |
+| D04.1 | El cuaderno personal tiene identidad estable por unidad, conserva ediciones del estudiante y registra su revisión de origen. Las revisiones nuevas no sobrescriben trabajo personal. |
+| D04.2 | Cada anotación conserva identidad, contenido y contexto. Puede referirse a un fragmento, concepto o unidad. Ante un anclaje inválido, conservarla si se permite y señalar que requiere vinculación nueva. |
+| D04.3 | El estudiante puede incorporar explícitamente fragmentos de una revisión aprobada conservando procedencia y evitando sobrescrituras silenciosas. La reconciliación automática avanzada queda fuera del MVP. |
+| D05.1 | El dominio se expresa mediante conceptos y objetivos con su contexto de demostración. El progreso de sesiones y cursos se deriva de evidencia válida. Procesamiento, lectura, actividad, calificación y dominio son dimensiones distintas. |
+| D05.2 | Cada evidencia conserva identidad, fecha, concepto, objetivo, actividad, contexto, resultado y método de evaluación según corresponda. El dominio actual deriva de evidencia válida. La reevaluación no elimina automáticamente historial ni logros históricos WDL. |
+| D05.3 | Separar trabajo original de las evaluaciones que puede recibir. Conservar criterio, evaluador, procedencia, resultado e historial de correcciones. Distinguir evaluación determinista, asistida por IA y humana, incluida la autoevaluación. Ninguna modalidad hace válida una evaluación por sí sola. |
+| D05.4 | Cada necesidad de repaso tiene identidad, contexto, motivo, fecha prevista y estado. Puede reajustarse según evidencia válida o por decisión explícita del estudiante, preservando el historial. Completar un repaso no recupera dominio por sí solo. El algoritmo sigue pendiente. |
+| D06.1 | Evaluaciones académicas, obligaciones y tareas personales de preparación tienen identidades y ciclos separados aunque puedan relacionarse. Admitir obligaciones sin calificación ni evaluación asociada. |
+| D06.2 | Conservar procedencia e historial por atributo académico, incluidas fechas, modalidades, requisitos, ponderaciones e instrucciones. Distinguir valor vigente, actualización explícita y conflicto pendiente. Lo más reciente no es automáticamente correcto. |
+| D06.3 | Declaraciones de entrega, comprobantes, correcciones y calificaciones tienen identidad, fecha y procedencia. Determinar cumplimiento a partir de registros válidos conservando historia y contradicciones. Separar preparación, entrega, verificación, incumplimiento confirmado, indeterminación y resultado. La ausencia de evidencia no establece incumplimiento. |
+| D07.1 | El workspace es el límite de aislamiento. Cursos, fuentes, conceptos, apuntes y evidencias no se comparten automáticamente entre espacios. Una transferencia requiere acción explícita y autorización. El taller no compromete una función de transferencia para el MVP. |
+| D07.2 | Las políticas generales de workspace pueden coexistir con restricciones de contenido. La autorización general no levanta una restricción específica. Comprobar permisos aplicables por operación para almacenamiento local, respaldo y transferencia a IA, también en contenido derivado. |
+| D07.3 | Revocar bloquea operaciones que dejan de estar permitidas. Retener derivados y trabajo personal requiere que retención y uso sigan autorizados. Preservar trazabilidad autorizada y señalar dependencias afectadas. Revocar transferencia no implica revocar almacenamiento ni recuperar datos ya enviados a terceros. |
+
+Consulta la [trazabilidad](DOMAIN_TRACEABILITY.md#decisiones-del-taller) para localizar cada decisión en el modelo, la línea base y los casos de consistencia.
