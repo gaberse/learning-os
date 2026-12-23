@@ -1,6 +1,6 @@
-# Software Requirements Specification — v0.3 candidata
+# Software Requirements Specification — v0.3
 
-**Estado:** C01–C06 tienen aprobación de alcance funcional de Producto. Esta integración documental queda pendiente de revisión independiente en PR #18. La [SRS v0.2 integrada y aprobada](https://github.com/gaberse/learning-os/blob/37a45e32f37e4b896d710d69c97cd3c1e98c62fb/docs/requirements/SRS.md) sigue siendo la línea base vigente hasta la aprobación e integración de la candidata. Las pruebas de software, auditoría, mediciones y piloto permanecen pendientes.
+**Estado:** línea base documental v0.3 aprobada tras la segunda revisión independiente de [LOS-005](https://github.com/gaberse/learning-os/pull/18). Incorpora el alcance aprobado C01–C06. Su vigencia en main comienza con la integración del PR. La [SRS v0.2](https://github.com/gaberse/learning-os/blob/37a45e32f37e4b896d710d69c97cd3c1e98c62fb/docs/requirements/SRS.md) queda como línea base histórica. Las pruebas de software, auditorías, mediciones, piloto y aceptación del MVP permanecen pendientes.
 
 La [matriz de alcance aprobado](../domain/DOMAIN_TRACEABILITY.md#alcance-funcional-aprobado) registra requisito previo, ampliación, aceptación e impacto de C01–C06. Los FR, BR y KPI anteriores conservan su significado.
 

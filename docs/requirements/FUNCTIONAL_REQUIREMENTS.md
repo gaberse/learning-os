@@ -33,9 +33,9 @@ Los identificadores RQ son derivados y permanecen estables. La prioridad **Must*
 | RQ-M10-01 | Must | Ofrecer interfaz en español e inglés con idioma de interfaz, idioma de fuente e idioma preferido de aprendizaje independientes. |
 | RQ-M10-02 | Must | Presentar fechas, números y mensajes de acuerdo con el locale activo conservando los datos subyacentes y el contenido original de las fuentes. |
 
-## Incorporaciones de la candidata v0.3
+## Incorporaciones de v0.3
 
-Los requisitos de abajo complementan los de v0.2 preservando sus identificadores. La aprobación del alcance figura en PDR-023 a PDR-028. La aceptación detallada de esta candidata queda pendiente.
+Los requisitos de abajo complementan los de v0.2 preservando sus identificadores. La aprobación del alcance figura en PDR-023 a PDR-028. La verificación de estos requisitos en el software queda pendiente.
 
 | ID | Prioridad | Requisito verificable |
 | --- | --- | --- |

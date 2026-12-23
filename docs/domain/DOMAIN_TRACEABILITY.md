@@ -54,9 +54,9 @@ Las referencias abreviadas, como BR-02/05 o IC-02/03, comparten el prefijo de la
 
 ## Alcance funcional aprobado
 
-Producto aprobó la opción B para C01–C06. Las filas siguientes documentan la diferencia de alcance respecto a la línea base y su integración candidata. Los requisitos previos, FR, BR y KPI conservan su texto.
+Producto aprobó la opción B para C01–C06. Las filas siguientes documentan la diferencia de alcance respecto a la línea base y su integración documental en la SRS v0.3. Los requisitos previos, FR, BR y KPI conservan su texto.
 
-| Cambio aprobado | Requisito previo | Incorporación candidata y aceptación | Impacto y dependencia |
+| Cambio aprobado | Requisito previo | Incorporación en v0.3 y aceptación planificada | Impacto y dependencia |
 | --- | --- | --- | --- |
 | C01 / PDR-023 | RQ-M05-01/02 | RQ-M05-03, AC-09-B: reutilización manual, equivalencia asistida, sinónimos y traducciones básicos, con decisión humana e historial. | Flujo manual sin API de pago, sin fusión automática ni grafo avanzado. Contrato de sugerencias en LOS-011. |
 | C02 / PDR-024 | RQ-M04-02/03 | RQ-M04-04, AC-08-B: historial, incorporación explícita y reanclaje manual con procedencia. | Sin reconciliación automática ni reubicación por IA. Interacción LOS-012 y mecanismo de anclaje pendiente. |

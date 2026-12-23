@@ -35,4 +35,4 @@ Se conserva el texto e identificador de la línea base. El registro de cambios i
 
 ## Alcance aprobado posterior a v0.2
 
-[PDR-023 a PDR-028](product/PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005) registran el alcance C01–C06. Su incorporación a requisitos se somete a revisión en la [SRS candidata](requirements/SRS.md). Las definiciones FR-01 a FR-08 y los KPI canónicos conservan su significado.
+[PDR-023 a PDR-028](product/PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005) registran el alcance C01–C06. Su incorporación queda registrada en la [SRS v0.3 aprobada](requirements/SRS.md). Las definiciones FR-01 a FR-08 y los KPI canónicos conservan su significado.

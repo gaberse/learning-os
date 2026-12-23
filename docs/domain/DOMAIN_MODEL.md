@@ -1,6 +1,6 @@
 # Modelo de dominio de Learning OS
 
-**Estado:** propuesta documental para revisión independiente de Producto y Arquitectura en [LOS-005](https://github.com/gaberse/learning-os/issues/5). Parte de la [SRS v0.2 aprobada](https://github.com/gaberse/learning-os/blob/37a45e32f37e4b896d710d69c97cd3c1e98c62fb/docs/requirements/SRS.md), commit `37a45e32f37e4b896d710d69c97cd3c1e98c62fb`, y de las [decisiones del taller](DOMAIN_DECISIONS.md). La [SRS v0.3 candidata](../requirements/SRS.md) incorpora C01–C06 y sigue pendiente de revisión.
+**Estado:** documentación validada en la segunda revisión independiente de [LOS-005](https://github.com/gaberse/learning-os/issues/5). Parte de la [SRS v0.2 aprobada](https://github.com/gaberse/learning-os/blob/37a45e32f37e4b896d710d69c97cd3c1e98c62fb/docs/requirements/SRS.md), commit `37a45e32f37e4b896d710d69c97cd3c1e98c62fb`, y de las [decisiones del taller](DOMAIN_DECISIONS.md). La [SRS v0.3 aprobada](../requirements/SRS.md) incorpora C01–C06. Las inferencias y propuestas de arquitectura mantienen su clasificación.
 
 - **Aprobado** significa decisión D o exigencia de la SRS citada. Las responsabilidades, tipos e identidades lógicas abajo son **inferencias de modelado** salvo cuando se identifique una relación aprobada.
 - **Propuesta de arquitectura** identifica una posible frontera de consistencia. **Pendiente** identifica una definición que requiere aprobación, con responsable y condición en la [trazabilidad](DOMAIN_TRACEABILITY.md#decisiones-pendientes).

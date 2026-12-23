@@ -35,7 +35,7 @@ Cada fila enlaza una fuente de alcance a su requisito, reglas, caso y aceptació
 | FR-07, PDR-007 | M10 | RQ-M10-01 | BR-15 | UC-16, UC-17 | AC-16-A, AC-17-A | E2E bilingüe y persistencia de preferencias. |
 | PDR-007 | M10 | RQ-M10-02 | BR-15 | UC-16 | AC-16-A, QS-10 | Comprobación de locales y comparación de valores originales. |
 
-## Incrementos candidatos v0.3
+## Incrementos de v0.3
 
 | Fuente de alcance | Módulo | Requisito | Reglas existentes | Casos | Aceptación | Verificación planificada |
 | --- | --- | --- | --- | --- | --- | --- |

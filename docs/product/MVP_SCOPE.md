@@ -17,7 +17,7 @@ El MVP incluye los diez módulos con alcance mínimo e implementación increment
 
 ## Alcance aprobado tras el taller de dominio
 
-C01–C06 incorporan equivalencia asistida básica, incorporación selectiva y reanclaje manual, evaluaciones revisables y reprogramación de repasos, gestión académica diferenciada, integridad de versiones y privacidad de derivados, y varias unidades por sesión en una jerarquía única. Los límites por decisión están en [PDR-023 a PDR-028](PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005). Su detalle de requisitos figura en la SRS candidata. La aceptación de la candidata sigue pendiente de revisión independiente.
+C01–C06 incorporan equivalencia asistida básica, incorporación selectiva y reanclaje manual, evaluaciones revisables y reprogramación de repasos, gestión académica diferenciada, integridad de versiones y privacidad de derivados, y varias unidades por sesión en una jerarquía única. Los límites por decisión están en [PDR-023 a PDR-028](PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005). Su detalle figura en la [SRS v0.3 aprobada](../requirements/SRS.md). La aceptación del MVP sigue pendiente.
 
 ## Tutoría contextual
 
