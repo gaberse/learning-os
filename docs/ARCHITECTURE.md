@@ -1,29 +1,23 @@
-# Software Architecture — v0.1
-## Contexto
-Estudiante utiliza clientes web/móvil. Asistentes externos procesan material autorizado. Proveedores de archivos son intercambiables. El sistema no depende de una institución.
-## Contenedores propuestos
-```mermaid
-flowchart TD
- U[Estudiante] --> W[React Web]
- U --> M[React Native]
- W --> C[Core TypeScript]
- M --> C
- C --> L[Persistencia local]
- C --> F[Adaptadores de archivos]
- A[Asistente externo] --> G[Gateway MCP autenticado]
- G --> S[Servicio opcional de staging y sync]
- S <--> C
- A --> P[Paquete JSON manual]
- P --> C
-```
-El MCP remoto no puede leer directamente una base local desconectada: requiere puente autorizado, staging o sincronización. El modo manual no requiere servidor.
-## Límites de módulos
-Domain (reglas puras), application (casos de uso), contracts (esquemas versionados), learning (repaso y evidencia), persistence, storage, ai-adapters, import-export, UI web/mobile. Dependencias hacia dominio, nunca al revés. Modular monolith antes de microservicios.
-## Datos
-Workspace, Course, Session, Source, SourceReference, NotebookRevision, NoteBlock, Concept, Flashcard, Exercise, ReviewEvent, MasteryEvidence, Assessment, Task, Grade, ProcessingRun. Identificadores estables, revisión, fecha, idioma, procedencia. Usuario e institución separados; institución opcional.
-## Pipeline
-Ingestar -> normalizar -> resolver contexto -> analizar -> generar unidad -> validar esquema y referencias -> revisar -> publicar revisión atómica. Reintentos idempotentes, no sobrescribir anotaciones personales.
-## Contratos
-JSON Schema versionado como intercambio; validación en frontera, migraciones explícitas. Fuente referenciada por ID y localizador (página, sección o timestamp). Una cita existente no garantiza que respalde la afirmación: revisión semántica y muestreo humano.
-## Pendientes
-ADR de cliente móvil, persistencia web/móvil, estrategia de sincronización, modelo de amenazas, autenticación MCP, compatibilidad de skills, formato de exportación, editor enriquecido. No se han ejecutado spikes.
+# Arquitectura lógica de Learning OS
+
+**Estado.** LOS-006 formaliza las decisiones AW-01 a AW-09 aprobadas por la Product Owner en el Architecture Workshop. La documentación de LOS-006 fue aprobada en la segunda revisión independiente de Arquitectura y Producto. La aprobación de la arquitectura técnica definitiva y la priorización se mantienen en [LOS-013](https://github.com/gaberse/learning-os/issues/13).
+
+La arquitectura usa la [SRS v0.3](requirements/SRS.md) y el [modelo de dominio](domain/DOMAIN_MODEL.md) como fuentes canónicas. Su baseline de referencia es `6eb4626d28fe598e78bd4577fec6bb6aced775da`. Los artefactos de [PRD](PRD.md), [producto](product/MVP_SCOPE.md), [metodología](LEARNING.md) y [calidad](QUALITY.md) mantienen sus propios requisitos y verificaciones.
+
+## Recorrido base
+
+El MVP prioriza web de escritorio y adaptable, con React como dirección. El cliente ejecuta el núcleo de aplicación y dominio. Estudia, edita, practica y prepara solicitudes offline con datos disponibles y autorizados. El estudiante entrega explícitamente un paquete permitido a un asistente externo y devuelve el resultado para validación, revisión y publicación local. La reconexión conserva los borradores sin enviarlos automáticamente. Una aplicación móvil React Native es futura.
+
+Local-first admite servicios opcionales sin hacerlos necesarios para el recorrido manual. Persistencia operativa, respaldo y sincronización tienen responsabilidades distintas. El dispositivo puede guardar copias gestionadas y referencias externas, con identidad, disponibilidad y autorización diferenciadas. La durabilidad se evalúa en LOS-010.
+
+## Guía de revisión
+
+- [Decisiones AW-01 a AW-09](architecture/ARCHITECTURE_DECISIONS.md)
+- [Contexto, contenedores y componentes C4](architecture/C4_VIEWS.md)
+- [Flujos críticos, manual y MCP opcional](architecture/CRITICAL_FLOWS.md)
+- [Límites de confianza y amenazas](architecture/TRUST_BOUNDARIES.md)
+- [Trazabilidad, pendientes y criterios de LOS-006](architecture/ARCHITECTURE_TRACEABILITY.md)
+
+## Límites del alcance
+
+Las vistas son lógicas. El núcleo modular se ejecuta dentro del cliente y los adaptadores encapsulan plataformas y proveedores. El código compartido no comparte datos ni garantiza reutilización total. La custodia remota, el contrato final de intercambio, los mecanismos de identidad y persistencia y los controles en ejecución quedan pendientes. [ADR-0001](adr/0001-mobile-framework.md) y [ADR-0002](adr/0002-ai-access.md) conservan sus estados. Las decisiones del taller no modifican requisitos ni constituyen resultados de spikes.
