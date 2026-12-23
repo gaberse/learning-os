@@ -43,6 +43,19 @@ La Product Owner aprobó PDR-016 a PDR-022 para la remediación de LOS-004. La [
 | PDR-021 | Exigir aprobación de cargas, entornos, datos y umbrales medidos tras spikes representativos y verificación satisfactoria para aceptar el MVP. | Medir, proponer y aprobar umbrales y perfiles. |
 | PDR-022 | Separar autorización para almacenamiento local, respaldo y transferencia a IA. Revalidar antes de transferir, gestionar revocación e indisponibilidad y dejar claro el límite de la revocación sobre datos ya transferidos al proveedor. | Controles, almacenamiento y contratos en LOS-006, LOS-010 y LOS-011. |
 
+## Decisiones de alcance aprobadas en LOS-005
+
+La Product Owner aprobó la opción B para C01–C06. La [trazabilidad de alcance](../domain/DOMAIN_TRACEABILITY.md#alcance-funcional-aprobado) enlaza cada decisión con su requisito anterior, el incremento y su aceptación candidata.
+
+| ID | Origen | Alcance aprobado | Exclusiones y pendientes |
+| --- | --- | --- | --- |
+| PDR-023 | C01 | Reutilización manual de conceptos, sugerencias de equivalencia durante procesamiento, confirmación o rechazo, sinónimos y traducciones básicos. Conservar fuentes, contextos e historial y mantener el flujo manual sin API de pago. | Sin fusiones automáticas, motor semántico avanzado, grafo avanzado ni servicios adicionales de IA obligatorios. |
+| PDR-024 | C02 | Consultar revisiones previas y nuevas, incorporar fragmentos explícitamente con procedencia, preservar ediciones y anotaciones e identificar y reanclar manualmente las inválidas. | Sin reconciliación avanzada, resolución automática de conflictos ni reubicación por IA. Anclaje técnico pendiente. |
+| PDR-025 | C03 | Múltiples evaluaciones por evidencia, correcciones trazables, reevaluación con evidencia válida, recomendaciones adaptativas y reprogramación manual. Cambiar fecha no cambia el dominio. | Sin arbitraje automático entre modelos, optimización predictiva avanzada ni múltiples proveedores obligatorios. Algoritmos, rúbricas, umbrales y discrepancias pendientes. |
+| PDR-026 | C04 | Evaluaciones y ponderaciones configurables, obligaciones calificadas o no y vinculadas o independientes, tareas personales, fechas y estados diferenciados, cumplimiento con evidencia. | Sin gestión de equipos, dependencias avanzadas ni LMS automático. KPI-009 conserva su universo. |
+| PDR-027 | C05 | Identidad e historial de fuentes, versión exacta, permisos independientes de almacenamiento, respaldo y transferencia, dependencias de derivados, revalidación previa, revocación por propósito y conservación solo autorizada. Bloquear operaciones con autorización indeterminada. | Disponibilidad, autorización y retención se evalúan por separado. Sin garantía de versiones externas ni recuperación retroactiva, gobernanza empresarial, clasificación avanzada o automatización compleja de retención. Mecanismos de seguridad y eliminación pendientes. |
+| PDR-028 | C06 | Workspace → Course → Session con institución y período opcionales. Cero, una o varias unidades por sesión, creación manual o asistida, fuentes con contexto temático por curso o sesión y conceptos reutilizables en el workspace. Navegar y consultar progreso por unidad y sesión. | Sin jerarquías arbitrarias, múltiples padres ni carpetas ilimitadas. No duplicar sesiones, evidencia ni denominadores. Operación de sesión procesada, agregación y navegación pendientes. |
+
 ## Aprobación de las métricas
 
 La Product Owner aprobó explícitamente KPI-001 a KPI-010 para LOS-002. Aprobó Weekly Demonstrated Learning (WDL) como métrica principal del producto y dispuso establecer líneas base para WDL y eficiencia de estudio antes de fijar metas numéricas. Los métodos de cálculo siguen sujetos a especificación. Consulta el [registro canónico de métricas](SUCCESS_METRICS.md).

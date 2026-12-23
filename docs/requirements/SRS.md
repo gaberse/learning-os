@@ -1,6 +1,8 @@
-# Software Requirements Specification — v0.2
+# Software Requirements Specification — v0.3 candidata
 
-**Estado:** línea base de requisitos v0.2 aprobada por Producto y Arquitectura en la revisión independiente del PR #17. La aceptación del MVP es un hito posterior. Siguen pendientes las pruebas de software, la auditoría de accesibilidad, las mediciones de rendimiento y la evaluación del piloto.
+**Estado:** C01–C06 tienen aprobación de alcance funcional de Producto. Esta integración documental queda pendiente de revisión independiente en PR #18. La [SRS v0.2 integrada y aprobada](https://github.com/gaberse/learning-os/blob/37a45e32f37e4b896d710d69c97cd3c1e98c62fb/docs/requirements/SRS.md) sigue siendo la línea base vigente hasta la aprobación e integración de la candidata. Las pruebas de software, auditoría, mediciones y piloto permanecen pendientes.
+
+La [matriz de alcance aprobado](../domain/DOMAIN_TRACEABILITY.md#alcance-funcional-aprobado) registra requisito previo, ampliación, aceptación e impacto de C01–C06. Los FR, BR y KPI anteriores conservan su significado.
 
 Especificación derivada de [LOS-004](https://github.com/gaberse/learning-os/issues/4). La línea base de producto es `949a0acd7d4fdcb77391f3cf888b7024fe1d3eb0`. Las fuentes canónicas son el [PRD v0.2](../PRD.md), las [decisiones de producto](../product/PRODUCT_DECISIONS.md), el [alcance del MVP](../product/MVP_SCOPE.md), las [métricas aprobadas](../product/SUCCESS_METRICS.md), la [metodología](../LEARNING.md) y la [guía de calidad](../QUALITY.md).
 

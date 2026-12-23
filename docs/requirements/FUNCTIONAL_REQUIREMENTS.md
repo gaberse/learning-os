@@ -32,3 +32,16 @@ Los identificadores RQ son derivados y permanecen estables. La prioridad **Must*
 | RQ-M09-03 | Must | Validar versión, alcance e integridad. Migrar explícitamente las versiones soportadas y permitir reintentos idempotentes. Comparar datos, registros y relaciones esperados antes de declarar éxito, detectar extras, duplicados, faltantes y datos incorrectos, y preservar el estado válido ante fallo. |
 | RQ-M10-01 | Must | Ofrecer interfaz en español e inglés con idioma de interfaz, idioma de fuente e idioma preferido de aprendizaje independientes. |
 | RQ-M10-02 | Must | Presentar fechas, números y mensajes de acuerdo con el locale activo conservando los datos subyacentes y el contenido original de las fuentes. |
+
+## Incorporaciones de la candidata v0.3
+
+Los requisitos de abajo complementan los de v0.2 preservando sus identificadores. La aprobación del alcance figura en PDR-023 a PDR-028. La aceptación detallada de esta candidata queda pendiente.
+
+| ID | Prioridad | Requisito verificable |
+| --- | --- | --- |
+| RQ-M05-03 | Must | Reutilizar conceptos manualmente y revisar sugerencias de equivalencia del procesamiento, con sinónimos y traducciones básicos. Confirmar o rechazar con historial, contexto y procedencia, sin fusión automática. Admitir entrada por el flujo manual sin API de pago. C01, PDR-023. |
+| RQ-M04-04 | Must | Consultar revisiones anteriores y nuevas autorizadas, incorporar fragmentos explícitamente con procedencia y preservar notas y ediciones. Señalar anclajes inválidos y permitir reanclarlos manualmente. C02, PDR-024. |
+| RQ-M06-05 | Must | Mantener múltiples evaluaciones y correcciones trazables sobre el trabajo original, reevaluar el dominio con evidencia válida y recomendar repaso adaptativo. Permitir reprogramación manual con historial. Cambiar la fecha no altera dominio por sí solo. C03, PDR-025. |
+| RQ-M08-04 | Must | Gestionar evaluaciones configurables, obligaciones calificadas o no, vinculadas o independientes, y tareas de preparación separadas. Preservar fechas, procedencia y estados de cumplimiento mediante evidencia. Conservar el universo de KPI-009. C04, PDR-026. |
+| RQ-M09-04 | Must | Mantener identidad e historial de fuentes, referencias a versión exacta y dependencias de derivados. Comprobar por separado almacenamiento, respaldo y transferencia, revalidar antes de enviar, bloquear si el permiso es indeterminado y revocar por propósito. Retener solo lo autorizado. La referencia externa no asegura acceso. C05, PDR-027. |
+| RQ-M03-04 | Must | Crear unidades manualmente o por vía asistida en una Session de un Course de su Workspace. Admitir cero, una o varias por sesión, institución y período opcionales, fuentes vinculadas por curso o sesión con tema preservado y conceptos reutilizables. Navegar y consultar progreso por unidad y sesión, sin duplicar sesiones, evidencias ni denominadores. C06, PDR-028. |

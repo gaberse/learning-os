@@ -32,3 +32,7 @@ Se conserva el texto e identificador de la línea base. El registro de cambios i
 | FR-07 | Se explicita el soporte de espacios académicos y autodirigidos desde el primer uso y el aislamiento entre espacios. | PDR-001, PDR-006, M01 |
 | FR-08 | La dirección tecnológica histórica sigue propuesta. Se precisa el orden de entrega: web de escritorio y web adaptable en el MVP, aplicaciones móviles en incrementos posteriores. | PDR-003, ADR-0001 |
 | Alcance adicional | Interfaz en español e inglés desde el MVP. El idioma de la interfaz, el de la fuente y el de aprendizaje son independientes. | PDR-007, M10 |
+
+## Alcance aprobado posterior a v0.2
+
+[PDR-023 a PDR-028](product/PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005) registran el alcance C01–C06. Su incorporación a requisitos se somete a revisión en la [SRS candidata](requirements/SRS.md). Las definiciones FR-01 a FR-08 y los KPI canónicos conservan su significado.

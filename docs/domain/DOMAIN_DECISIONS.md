@@ -1,6 +1,6 @@
 # Decisiones de dominio aprobadas
 
-Registro canónico de las 22 decisiones aprobadas por la Product Owner en el taller de [LOS-005](https://github.com/gaberse/learning-os/issues/5). La aprobación cubre la semántica de dominio descrita aquí. El [registro de posibles cambios](DOMAIN_TRACEABILITY.md#posibles-cambios-de-requisitos) delimita lo que aún requiere revisión contra la SRS v0.2.
+Registro canónico de las 22 decisiones aprobadas por la Product Owner en el taller de [LOS-005](https://github.com/gaberse/learning-os/issues/5). La aprobación cubre la semántica de dominio descrita aquí. El [registro de alcance aprobado](DOMAIN_TRACEABILITY.md#alcance-funcional-aprobado) documenta C01–C06 y la integración candidata contra la SRS v0.2.
 
 | ID | Decisión aprobada |
 | --- | --- |
