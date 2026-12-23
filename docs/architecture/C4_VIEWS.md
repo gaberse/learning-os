@@ -33,22 +33,25 @@ flowchart LR
         web <-->|"TB-02 · datos operativos autorizados"| store
     end
     staticHost["Distribución estática · opcional"]
-    futureMobile["Aplicación móvil futura · React Native como dirección"]
+    subgraph future["Fuera del MVP"]
+        futureMobile["Aplicación móvil · React Native como dirección"]
+    end
     student <-->|"TB-01 · opera y revisa en su workspace"| web
     student <-->|"TB-04 · intercambio manual explícito"| assistant
     web <-->|"TB-03 · originales y respaldos permitidos"| files
-    staticHost -.->|"Entrega artefactos de la interfaz"| web
+    staticHost -.->|"TB-07 · entrega y actualización de artefactos"| web
+    student -.->|"Uso futuro · sin dependencia del MVP"| futureMobile
 ```
 
 | Elemento | Ejecución y responsabilidad |
 | --- | --- |
 | Aplicación web | En el navegador del dispositivo. Aloja presentación, aplicación, dominio y adaptadores del cliente. El recorrido manual opera sin backend de producto obligatorio. |
 | Almacén local | Queda dentro del entorno del cliente en esta vista. Se dibuja como contenedor lógico de datos para mostrar TB-02, sin comprometer un servicio separado ni un formato físico. Conserva datos operativos autorizados y distingue referencias externas. |
-| Distribución estática | Puede entregar la aplicación al cliente. Se muestra fuera de la frontera local; la entrega de artefactos no implica custodia de cuadernos ni soporte offline sin evidencia. |
+| Distribución estática | Puede entregar la aplicación y sus actualizaciones al cliente a través de TB-07. Se muestra fuera de la frontera local. Distribuir código ejecutable genera confianza sobre lo que corre en el cliente, aunque el servicio de distribución no custodie cuadernos. Hosting y mecanismo de entrega o actualización quedan pendientes. |
 | Cliente móvil | Contenedor futuro, fuera del MVP mostrado. Ejecutaría su propio cliente y adaptadores. Reutilización y persistencia se evalúan en LOS-007/010; compartir código no comparte los datos de cada cliente. |
 | Entorno externo | Archivos originales, destino de respaldo y asistente permanecen externos. Una copia gestionada o un respaldo no transfiere el control del workspace al proveedor. |
 
-El estudiante revisa el paquete preparado en el cliente y lleva el resultado al importador local. La flecha entre cliente y almacén muestra interacción lógica. En código, los casos de uso dependen de puertos y los adaptadores se conectan a esos puertos. El núcleo embebido, el importador y los selectores de archivos se muestran en C3. Las fronteras de confianza también pueden existir entre responsabilidades del mismo proceso.
+El estudiante revisa el paquete preparado en el cliente y lleva el resultado al importador local. Las flechas C1 y C2 muestran interacciones en ejecución o transferencias; las discontinuas marcan relaciones opcionales, condicionales o futuras. La flecha con el almacén muestra una interacción local. C3 separa las dependencias de código. El núcleo embebido, el importador y los selectores de archivos se muestran en C3. Las fronteras de confianza también pueden existir entre responsabilidades del mismo proceso.
 
 ## C2 — Variante remota condicional
 
@@ -76,31 +79,35 @@ Un servicio remoto no puede leer por sí mismo el almacén local desconectado. C
 
 ## C3 — Componentes críticos embebidos
 
+La caja delimita el contenedor Aplicación web del C2. Dentro de la caja, las flechas son dependencias lógicas de código, desde el componente dependiente al que utiliza o al puerto que implementa. Las interacciones en ejecución se describen en C2 y en las secuencias.
+
 ```mermaid
 flowchart TD
-    ui["Interacción e internacionalización"]
-    useCases["Orquestación de casos de uso"]
-    policy["Dominio y política común"]
-    exchange["Frontera de intercambio"]
-    importer["Importación y validación"]
-    publishing["Revisión y publicación"]
-    projections["Proyecciones de aprendizaje y dashboard"]
-    ports["Puertos de aplicación"]
-    persistence["Adaptador de persistencia"]
-    files["Adaptador de archivos y respaldo"]
-    ui --> useCases
-    useCases --> policy
-    useCases --> exchange
-    useCases --> importer
-    useCases --> publishing
-    useCases --> projections
-    useCases --> ports
-    exchange --> policy
-    importer --> policy
-    publishing --> policy
-    projections --> policy
-    persistence -->|"Implementa"| ports
-    files -->|"Implementa"| ports
+    subgraph webContainer["Contenedor C4 · Aplicación web de Learning OS"]
+        ui["Interacción e internacionalización"]
+        useCases["Orquestación de casos de uso"]
+        policy["Dominio y política común"]
+        exchange["Frontera de intercambio"]
+        importer["Importación y validación"]
+        publishing["Revisión y publicación"]
+        projections["Proyecciones de aprendizaje y dashboard"]
+        ports["Puertos de aplicación"]
+        persistence["Adaptador de persistencia"]
+        files["Adaptador de archivos y respaldo"]
+        ui --> useCases
+        useCases --> policy
+        useCases --> exchange
+        useCases --> importer
+        useCases --> publishing
+        useCases --> projections
+        useCases --> ports
+        exchange --> policy
+        importer --> policy
+        publishing --> policy
+        projections --> policy
+        persistence -->|"Implementa"| ports
+        files -->|"Implementa"| ports
+    end
 ```
 
 | Componente | Módulos y responsabilidad |
@@ -108,8 +115,8 @@ flowchart TD
 | Interacción e internacionalización | M01–M10. Presentación web adaptable, selección de workspace e interacción accesible. M10 separa idioma de interfaz, de fuente y de aprendizaje. UI delega operaciones y conserva el significado de estados. |
 | Orquestación | M01–M09. Coordina casos de uso, contexto de Actor y workspace, revalidación, reintentos y persistencia a través de puertos. |
 | Dominio y política | M01–M09. Workspace, Learner y Actor; permisos por propósito, procedencia, identidad de LearningUnit, guardas de CurrentPublication, evidencia y obligaciones académicas. Reglas ajenas a detalles de plataforma y proveedor. |
-| Intercambio e importación | M02, M03, M05, M07 y M09. Paquetes versionados de alcance mínimo, resultados como datos no confiables, validación estructural y de referencias. Produce candidata o diagnóstico, nunca vigente. Concepts compartidos preservan identidad y contexto sin fusión automática. |
-| Revisión y publicación | M03/M04. Separa dictamen semántico, aprobación de versión exacta y cambio de vigente. Respeta anotaciones y copia personal. |
+| Intercambio e importación | M02, M03, M05, M07 y M09. Paquetes versionados de alcance mínimo, resultados como datos no confiables, validación estructural y de referencias. Comprueba autorización antes de incorporar y devuelve candidata o diagnóstico. No cambia CurrentPublication. Concepts compartidos preservan identidad y contexto sin fusión automática. |
+| Revisión y publicación | M03/M04. Separa dictamen semántico y aprobación de versión exacta. Vuelve a evaluar autorización antes de cambiar la vigente. Respeta anotaciones y copia personal. |
 | Adaptadores locales y externos | M02/M09. Persistencia, archivos, referencias y respaldo bajo puertos. El adaptador ejecuta la operación autorizada y devuelve disponibilidad o error, sin decidir permisos. |
 | Proyecciones | M01, M05, M06 y M08. Navegación, evidencia válida, dominio contextual, WDL y dashboard con razones. La actividad, nota académica y dominio permanecen distintos. El cálculo o materialización futuro respeta el aislamiento y nunca sustituye el historial autorizado. |
 
