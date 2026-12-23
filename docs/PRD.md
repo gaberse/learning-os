@@ -6,7 +6,7 @@ Transformar fuentes educativas en conocimiento personal consultable, practicable
 
 ## Requisitos de Foundation v0.1
 
-Se conserva el texto e identificador de la línea base. El registro de cambios indica cómo las decisiones de v0.2 precisan su aplicación. La especificación integral, prioridades y pruebas de aceptación se desarrollarán en [LOS-004](https://github.com/gaberse/learning-os/issues/4).
+Se conserva el texto e identificador de la línea base. El registro de cambios indica cómo las decisiones de v0.2 precisan su aplicación. La [especificación de LOS-004](requirements/SRS.md) deriva requisitos, prioridades y pruebas de aceptación de esta línea base y de las decisiones posteriores.
 
 - FR-01: cuaderno por sesión, con apuntes estructurados, fuentes, explicaciones y anotaciones personales.
 - FR-02: biblioteca de conceptos relacionados, búsqueda y navegación.
@@ -19,7 +19,7 @@ Se conserva el texto e identificador de la línea base. El registro de cambios i
 
 ## Registro de cambios de alcance de v0.2
 
-[LOS-002](https://github.com/gaberse/learning-os/issues/2) incorpora las decisiones aprobadas PDR-001 a PDR-007. Los módulos M01–M10 son referencias de alcance de producto. El desglose en requisitos adicionales y criterios verificables queda para LOS-004.
+[LOS-002](https://github.com/gaberse/learning-os/issues/2) incorpora las decisiones aprobadas PDR-001 a PDR-007. Los módulos M01–M10 son referencias de alcance de producto. La [matriz de trazabilidad](requirements/TRACEABILITY_MATRIX.md) enlaza los requisitos derivados con la línea base y con PDR-008 a PDR-022.
 
 | Referencia existente | Aplicación en v0.2 | Trazabilidad |
 | --- | --- | --- |
