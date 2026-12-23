@@ -35,6 +35,17 @@ Cada fila enlaza una fuente de alcance a su requisito, reglas, caso y aceptació
 | FR-07, PDR-007 | M10 | RQ-M10-01 | BR-15 | UC-16, UC-17 | AC-16-A, AC-17-A | E2E bilingüe y persistencia de preferencias. |
 | PDR-007 | M10 | RQ-M10-02 | BR-15 | UC-16 | AC-16-A, QS-10 | Comprobación de locales y comparación de valores originales. |
 
+## Incrementos de v0.3
+
+| Fuente de alcance | Módulo | Requisito | Reglas existentes | Casos | Aceptación | Verificación planificada |
+| --- | --- | --- | --- | --- | --- | --- |
+| PDR-023, FR-02 | M05 | RQ-M05-03 | BR-04, BR-06, BR-12 | UC-09 | AC-09-B | Reutilización manual y revisión de sugerencias en un paquete sin API de pago. |
+| PDR-024, FR-01 | M04 | RQ-M04-04 | BR-03, BR-04 | UC-08 | AC-08-B | Comparar copia, originación del fragmento y estado de anclaje. |
+| PDR-025, FR-03 | M06 | RQ-M06-05 | BR-01, BR-10, BR-17 | UC-10 | AC-10-E | Comparar original, evaluaciones, historial de repaso y dominio. |
+| PDR-026, FR-04 | M08 | RQ-M08-04 | BR-07, BR-08, BR-09, BR-14 | UC-13 | AC-13-C | Verificar evaluación, obligación independiente, preparación y corte de KPI. |
+| PDR-027, FR-06 | M09 | RQ-M09-04 | BR-04, BR-13, BR-16, BR-18 | UC-11 | AC-11-C, QS-02 | Trazar versión, derivados y decisión por propósito antes de transferir y tras revocar. |
+| PDR-028, FR-01, FR-07 | M03 | RQ-M03-04 | BR-01, BR-06, BR-16 | UC-05 | AC-05-C | Navegar y comparar contexto, evidencias y conteo sin duplicar sesiones. |
+
 ## Requisitos no funcionales
 
 | Fuente de alcance | Módulo | Requisito | Reglas | Casos | Aceptación | Verificación planificada |

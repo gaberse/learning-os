@@ -15,6 +15,10 @@ El MVP incluye los diez módulos con alcance mínimo e implementación increment
 | M09 | Data & Portability | Exportar apuntes y progreso en formatos abiertos, incluir fuentes autorizadas en el respaldo y restaurar los datos conservando sus relaciones. |
 | M10 | Internationalization | Usar la interfaz en español o inglés. Conservar por separado la configuración de idioma de interfaz, el idioma registrado de cada fuente y la preferencia de aprendizaje. La biblioteca de internacionalización queda por decidir. |
 
+## Alcance aprobado tras el taller de dominio
+
+C01–C06 incorporan equivalencia asistida básica, incorporación selectiva y reanclaje manual, evaluaciones revisables y reprogramación de repasos, gestión académica diferenciada, integridad de versiones y privacidad de derivados, y varias unidades por sesión en una jerarquía única. Los límites por decisión están en [PDR-023 a PDR-028](PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005). Su detalle figura en la [SRS v0.3 aprobada](../requirements/SRS.md). La aceptación del MVP sigue pendiente.
+
 ## Tutoría contextual
 
 El estudiante selecciona y autoriza el contexto pertinente de cursos, sesiones, bloques del cuaderno, conceptos y referencias a fuentes. Puede pedir explicaciones alternativas, ejemplos profesionales, preguntas socráticas, ejercicios y feedback. La salida distingue el material oficial, las afirmaciones del profesor y las explicaciones pedagógicas generadas. Se aplica la [metodología de tutoría y procedencia](../LEARNING.md#tutoría-contextual).
