@@ -19,7 +19,7 @@ Se conserva el texto e identificador de la línea base. El registro de cambios i
 
 ## Registro de cambios de alcance de v0.2
 
-[LOS-002](https://github.com/gaberse/learning-os/issues/2) incorpora las decisiones aprobadas PDR-001 a PDR-007. Los módulos M01–M10 son referencias de alcance de producto. La [matriz de trazabilidad](requirements/TRACEABILITY_MATRIX.md) enlaza los requisitos derivados con la línea base y con PDR-008 a PDR-015.
+[LOS-002](https://github.com/gaberse/learning-os/issues/2) incorpora las decisiones aprobadas PDR-001 a PDR-007. Los módulos M01–M10 son referencias de alcance de producto. La [matriz de trazabilidad](requirements/TRACEABILITY_MATRIX.md) enlaza los requisitos derivados con la línea base y con PDR-008 a PDR-022.
 
 | Referencia existente | Aplicación en v0.2 | Trazabilidad |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Software Requirements Specification — v0.2
 
-**Estado:** borrador remediado en PR #17, pendiente de revisión y aprobación independiente de Producto y Arquitectura. Las decisiones de producto aprobadas que recoge esta versión siguen vigentes. La aprobación de la SRS y la aceptación del MVP son hitos distintos.
+**Estado:** línea base de requisitos v0.2 aprobada por Producto y Arquitectura en la revisión independiente del PR #17. La aceptación del MVP es un hito posterior. Siguen pendientes las pruebas de software, la auditoría de accesibilidad, las mediciones de rendimiento y la evaluación del piloto.
 
 Especificación derivada de [LOS-004](https://github.com/gaberse/learning-os/issues/4). La línea base de producto es `949a0acd7d4fdcb77391f3cf888b7024fe1d3eb0`. Las fuentes canónicas son el [PRD v0.2](../PRD.md), las [decisiones de producto](../product/PRODUCT_DECISIONS.md), el [alcance del MVP](../product/MVP_SCOPE.md), las [métricas aprobadas](../product/SUCCESS_METRICS.md), la [metodología](../LEARNING.md) y la [guía de calidad](../QUALITY.md).
 
@@ -22,7 +22,7 @@ Los PDR y las metas KPI son decisiones de producto aprobadas. Los identificadore
 | Criterio de GitHub | Evidencia documental | Estado de entrega |
 | --- | --- | --- |
 | Asignar identificadores de requisitos y prioridades estables. | [Catálogo funcional](FUNCTIONAL_REQUIREMENTS.md) y [catálogo no funcional](NON_FUNCTIONAL_REQUIREMENTS.md). | Especificado. Secuencia de implementación pendiente en LOS-013. |
-| Definir escenarios de calidad medibles para acceso offline, integridad, accesibilidad, seguridad y portabilidad. | [Escenarios de calidad](NON_FUNCTIONAL_REQUIREMENTS.md#escenarios-de-calidad). | Especificado. Conformidad de accesibilidad propuesta y umbrales pendientes registrados. |
+| Definir escenarios de calidad medibles para acceso offline, integridad, accesibilidad, seguridad y portabilidad. | [Escenarios de calidad](NON_FUNCTIONAL_REQUIREMENTS.md#escenarios-de-calidad). | Especificado. WCAG 2.2 AA es un objetivo obligatorio del MVP aprobado. Quedan pendientes la definición del alcance, la ejecución de la auditoría y la demostración de conformidad. Los umbrales pendientes están registrados. |
 | Mapear cada requisito del MVP a pruebas de aceptación. | [Casos y criterios](USE_CASES.md) y [matriz de trazabilidad](TRACEABILITY_MATRIX.md). | Mapeado a verificación planificada. La ejecución de pruebas de producto requiere implementación. |
 
 La Definition of Done de la issue requiere evidencia enlazada en GitHub, documentación revisada con preguntas abiertas y criterios verificados antes del cierre. El registro en GitHub requiere autorización de publicación.
