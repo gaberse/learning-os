@@ -31,6 +31,10 @@ DoD: evidencia local enlazada en el PR al publicar, preguntas y límites registr
 
 ## Reproducción, fallos y evidencia
 
+### Corrida evaluada
+
+Revisión ejecutada `ebc03ace5ee738da27a470a66d28640c77940823`, macOS 26.7.2 ARM64, Ajv 8.20.0 y npm 11.20.0. `npm ci --offline --ignore-scripts --no-audit --no-fund` completó con el caché aislado. El harness dio 20/20 en [Node 26.13.0](node26.tap) y 20/20 en [Node 20.20.2](node20.tap). Se ejecutó `git diff --check`; se revisaron los enlaces internos, anclas y los archivos del diff por datos sensibles. Este registro añade solo evidencia a la revisión evaluada.
+
 Desde la raíz del repositorio, `npm --prefix experiments/los-011 ci --ignore-scripts --no-audit --no-fund` y `npm --prefix experiments/los-011 test`. Dependencia experimental Ajv 8.20.0 fijada en el lockfile. La primera corrida histórica [17 PASS](first-run.log) fue sobre el árbol de trabajo antes de las verificaciones adicionales. Una revisión intermedia [falló al compilar](regression-failed.log) con `strictRequired` al agregar una precondición de revisión al Import Record. Se hizo explícita la propiedad dentro de la rama condicional. El primer rerun corregido [19 PASS](regression.log) conserva el fallo y muestra la regresión. No se cambiaron los veredictos del protocolo.
 
 Para E6, `node experiments/los-011/manual-prompt.mjs complete`, `partial` o `insufficient`. Entregar el texto mediante sesión manual de prueba autorizada. Conservar el original sintético fuera del repositorio. `node experiments/los-011/manual-replay.mjs <caso> <respuesta>` imprime diagnóstico mínimo o recuentos y deja separación explícita de revisión semántica. Los fixtures y logs en Git son sintéticos y sanitizados. No se conservan respuestas externas en esta revisión.
