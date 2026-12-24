@@ -1,0 +1,67 @@
+{
+  "kind": "authorized-context",
+  "contractVersion": "1.0.0",
+  "contextId": "context-q",
+  "session": {
+    "scope": "Colas FIFO y preparación de evaluación",
+    "language": "es"
+  },
+  "sources": [
+    {
+      "alias": "src-a",
+      "version": "version-a",
+      "media": "pdf",
+      "provenance": "official-material",
+      "status": "available",
+      "excerpts": [
+        {
+          "id": "a1",
+          "text": "Una cola FIFO retira primero el elemento que ingresó primero.",
+          "locator": {
+            "kind": "page",
+            "number": 3,
+            "label": "ii"
+          }
+        },
+        {
+          "id": "a2",
+          "text": "La fecha consignada para la evaluación es 12 de abril.",
+          "locator": {
+            "kind": "rubric-item",
+            "label": "entrega-1"
+          }
+        }
+      ]
+    },
+    {
+      "alias": "src-b",
+      "version": "version-b",
+      "media": "transcript",
+      "provenance": "teacher-statement",
+      "status": "available",
+      "excerpts": [
+        {
+          "id": "b1",
+          "text": "La fecha comunicada para la evaluación es 16 de abril."
+        },
+        {
+          "id": "b2",
+          "text": "El profesor ejemplificó una fila de atención.",
+          "locator": {
+            "kind": "time",
+            "startMs": 1200,
+            "endMs": 6000
+          }
+        }
+      ]
+    },
+    {
+      "alias": "src-c",
+      "version": "version-c",
+      "media": "slides",
+      "provenance": "official-material",
+      "status": "missing",
+      "excerpts": []
+    }
+  ]
+}
