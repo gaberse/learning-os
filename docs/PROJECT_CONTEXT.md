@@ -18,6 +18,6 @@ Transformar material educativo en conocimiento que el estudiante pueda comprende
 
 - [PRD y documentación de producto](PRD.md)
 - [Metodología de aprendizaje](LEARNING.md)
-- [Arquitectura](ARCHITECTURE.md), [ADR de cliente móvil](adr/0001-mobile-framework.md) y [ADR de acceso a IA](adr/0002-ai-access.md)
+- [Arquitectura](ARCHITECTURE.md), [ADR de cliente móvil](adr/0001-mobile-framework.md), [ADR de acceso a IA](adr/0002-ai-access.md) y [ADR de persistencia local-first](adr/0003-local-first-storage.md)
 - [Calidad, seguridad y validación](QUALITY.md)
 - [Issues](https://github.com/gaberse/learning-os/issues) y [pull requests](https://github.com/gaberse/learning-os/pulls) para el estado, las decisiones de trabajo y la evidencia de entrega

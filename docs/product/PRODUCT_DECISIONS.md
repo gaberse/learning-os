@@ -68,12 +68,42 @@ La Product Owner aprobó PDR-030 a PDR-035 el 24 de diciembre de 2026 para [LOS-
 
 | ID | Decisión aprobada | Aspectos pendientes |
 | --- | --- | --- |
-| PDR-030 | El intercambio manual con ChatGPT y Claude es la única vía de acceso a IA obligatoria del MVP. Las integraciones automáticas son opcionales y dependen de su viabilidad técnica, seguridad, elegibilidad y autorización del proveedor. El recorrido base no exige API de pago ni backend. | Contratos y skills en [LOS-011](https://github.com/gaberse/learning-os/issues/11). Sign in with ChatGPT y MCP local quedan opcionales condicionados, sin compromiso de implementación. |
+| PDR-030 | El intercambio manual con ChatGPT y Claude es la única vía de acceso a IA obligatoria del MVP. Las integraciones automáticas son opcionales y dependen de su viabilidad técnica, seguridad, elegibilidad y autorización del proveedor. El recorrido base no exige API de pago ni backend. El intercambio manual no representa necesariamente la experiencia definitiva: se quieren ofrecer integraciones directas con ChatGPT y Claude que aprovechen suscripciones existentes cuando esté permitido. | Contratos y skills en [LOS-011](https://github.com/gaberse/learning-os/issues/11). Sign in with ChatGPT y MCP local quedan opcionales condicionados, sin compromiso de implementación. |
 | PDR-031 | Ejecutar pruebas de concepto de intercambio manual, Sign in with ChatGPT y MCP local mediante Claude Desktop, con datos sintéticos. La integración mediante Claude Code CLI con la suscripción del usuario espera una aclaración oficial de Anthropic. | Pruebas ejecutadas salvo Claude Code CLI, que sigue pendiente. Costos sin verificar. |
 | PDR-032 | Investigar licencia, modelo comercial y distribución antes de decidir. El carácter público del repositorio no equivale a una licencia open source. | Investigación documental entregada. Decisión de la Product Owner pendiente. |
 | PDR-033 | Decidir después de las pruebas si se incorpora un puente local opcional o se espera al escritorio. Se mantiene web primero, sin puente local obligatorio. | Pruebas disponibles y decisión pendiente. No inicia [#21](https://github.com/gaberse/learning-os/issues/21). |
-| PDR-034 | Preparar una consulta oficial a Anthropic sobre el uso de Claude Code con las suscripciones de los usuarios. La Product Owner la revisa y la envía. | Consulta preparada. Envío y respuesta pendientes. |
+| PDR-034 | Preparar una consulta oficial a Anthropic sobre el uso de Claude Code con las suscripciones de los usuarios. La Product Owner la revisa y la envía. | Anthropic respondió con condiciones generales: binario oficial sin modificar, autenticación del propio usuario y sin gestionar ni intermediar credenciales de suscripción. No confirmó el uso no interactivo de Learning OS, la redistribución del binario ni el efecto futuro de `--bare`. La Product Owner solicitó una aclaración específica. Estado: AWAITING ANTHROPIC CLARIFICATION. No hay autorización formal específica para `claude -p`. |
 | PDR-035 | El público inicial del MVP son estudiantes adultos de 18 años o más. No se diseñan todavía recorridos para menores. | Condiciones para otros públicos. |
+
+## Persistencia y protección de datos
+
+La Product Owner aprobó PDR-036 a PDR-041 el 24 de diciembre de 2026 para [LOS-010](https://github.com/gaberse/learning-os/issues/10), con veredicto de Arquitectura aprobado con condiciones de adopción. Las condiciones, responsables y momentos están en [ADR-0003](../adr/0003-local-first-storage.md#condiciones-de-adopción).
+
+| ID | Decisión aprobada | Aspectos pendientes |
+| --- | --- | --- |
+| PDR-036 | IndexedDB con Dexie es la dirección tecnológica condicionada para la persistencia web del MVP. No determina los adaptadores de almacenamiento nativos. | Condiciones del ADR, navegadores reales, integridad, recuperación, protección de datos y presupuestos de rendimiento. |
+| PDR-037 | Soportar copias gestionadas y referencias externas. Una referencia no garantiza disponibilidad, autorización, respaldo ni recuperación del original. Precisa PDR-015. | Tamaño máximo y política de vídeo. 250 MB es solo una hipótesis experimental. |
+| PDR-038 | iCloud Drive y Google Drive pueden usarse como destinos opcionales de respaldos manuales. El núcleo local no exige cuenta cloud. No se adopta una base activa dentro de carpetas sincronizadas. | Integración directa sin validar. Frecuencia del aviso de respaldo en UX. |
+| PDR-039 | Chrome, Safari y Firefox son los navegadores objetivo del MVP web. WebKit de Playwright no equivale a Safari real. | Versiones mínimas, perfiles de dispositivos y compatibilidad con Edge. |
+| PDR-040 | Contar con un modelo de amenazas y mecanismos verificables de protección de datos locales y respaldos **antes de usar información académica real**. No basta con el cifrado del sistema operativo ni con el aislamiento lógico de la aplicación. Debe considerar dispositivo bloqueado y desbloqueado, otros procesos, perfil y sesión del navegador, claves y su recuperación, respaldos, revocación, retención y eliminación, y asistentes externos. | Política final de protección, cifrado, desbloqueo y recuperación en [LOS-013](https://github.com/gaberse/learning-os/issues/13). La frase de paso y el código de recuperación son viables en el experimento, no una política aprobada. TH-13 sigue abierto. |
+| PDR-041 | Diferir la validación del almacenamiento nativo móvil a [#24](https://github.com/gaberse/learning-os/issues/24), fuera de Sprint 0 y coordinada con [#20](https://github.com/gaberse/learning-os/issues/20). El criterio original de LOS-010 sobre web y móvil permanece PARTIAL. | Los riesgos compartidos que afecten al MVP web no pueden diferirse solo como riesgos móviles. |
+
+## Iniciativa futura: Learning OS Cloud
+
+La Product Owner expresó el 24 de diciembre de 2026 la intención de explorar servicios cloud opcionales de pago. Es una dirección conceptual, **local-first con servicios SaaS**, posterior al núcleo del MVP. No amplía el alcance aprobado del MVP ni resuelve PDR-032.
+
+| Tema | Estado |
+| --- | --- |
+| Backend propio, identidad y cuentas | Por investigar |
+| Respaldos automáticos, sincronización multidispositivo y almacenamiento remoto | Por investigar |
+| Suscripciones y entitlements | Por investigar |
+| Seguridad y aislamiento cloud | Por investigar |
+| Economía unitaria y sostenibilidad comercial | Por investigar |
+
+- El núcleo local conserva su autonomía. La sincronización y los servicios premium podrán depender de un backend.
+- AWS Cognito, S3, DynamoDB, Lambda y API Gateway o AppSync son candidatos de investigación, no tecnologías aprobadas.
+- Los puertos y adaptadores, la identidad estable, el versionado, los permisos y la separación de responsabilidades deben permitir añadir adaptadores remotos.
+- [LOS-013](https://github.com/gaberse/learning-os/issues/13) sitúa la iniciativa en el roadmap posterior al MVP. Su inicio requiere una decisión y un ADR propios.
 
 ## Aprobación de las métricas
 

@@ -8,7 +8,7 @@
 | Revisión de Arquitectura | Aprobada con ajustes menores AR-001 a AR-003, resueltos en este ADR y en el [informe](../evidence/los-008-009/INFORME.md#revisión-y-aprobación). |
 | Intercambio manual | Única vía obligatoria del MVP. Viabilidad experimental comprobada con ChatGPT y Claude. |
 | Sign in with ChatGPT (SIWC) y MCP local | Opcionales condicionados, sin compromiso de implementación. |
-| Claude Code CLI con suscripción | Pendiente de respuesta oficial de Anthropic. No probado. |
+| Claude Code CLI con suscripción | AWAITING ANTHROPIC CLARIFICATION. Hay condiciones generales, sin autorización formal específica para `claude -p`. No probado. |
 | Implementación y distribución de integraciones | No autorizadas. |
 
 ## Contexto
