@@ -7,7 +7,7 @@ La Product Owner aprobó PDR-001 a PDR-007 para [LOS-002](https://github.com/gab
 | PDR-001 | Admitir espacios académicos y autodirigidos desde el primer uso, con institución y periodo académicos opcionales. | Detalle de campos y flujos. |
 | PDR-002 | Conservar revisiones de los apuntes generados por IA y ofrecer una copia personal editable. Reprocesar conserva las ediciones y anotaciones personales sin sobrescribirlas silenciosamente. | Interacción y almacenamiento de revisiones. |
 | PDR-003 | Priorizar web de escritorio y web adaptable en el MVP. Las aplicaciones móviles React Native quedan para incrementos posteriores. | La selección móvil posterior y sus condiciones se registran en [ADR-0001](../adr/0001-mobile-framework.md). |
-| PDR-004 | Incluir tutoría contextual durante el estudio además del procesamiento de materiales. Mantener BYOAI Subscription y un flujo manual sin API de pago obligatoria. | Elegibilidad, MCP y modalidades oficiales de acceso directo. [ADR-0002](../adr/0002-ai-access.md) |
+| PDR-004 | Incluir tutoría contextual durante el estudio además del procesamiento de materiales. Mantener BYOAI Subscription y un flujo manual sin API de pago obligatoria. | Condiciones de las integraciones opcionales. [ADR-0002](../adr/0002-ai-access.md) |
 | PDR-005 | Incluir gestión académica configurable en el MVP. | Reglas específicas de aceptación y configuraciones del piloto. |
 | PDR-006 | Diseñar una aplicación personal con posibilidad de distribución a otras personas, espacios independientes, aislamiento y portabilidad. | Licencia, modelo comercial y mecanismo de distribución. |
 | PDR-007 | Ofrecer interfaz en español e inglés desde el MVP y distinguir el idioma de interfaz, el de la fuente y el preferido para aprender. | Estrategia de localización y herramientas. |
@@ -61,6 +61,19 @@ La Product Owner aprobó la opción B para C01–C06. La [trazabilidad de alcanc
 | ID | Decisión aprobada | Aspectos pendientes |
 | --- | --- | --- |
 | PDR-029 | Web, escritorio instalable y móvil. MVP web primero con React y TypeScript. Escritorio y móvil son incrementos posteriores sin orden relativo. Núcleo TypeScript independiente de plataforma y reutilización de la interfaz web en escritorio cuando sea viable. Mantener local-first, Modular Monolith, Clean Architecture y Ports & Adapters. El recorrido base opera sin backend obligatorio ni sincronización automática. | La Product Owner seleccionó Community CLI para móvil en [ADR-0001](../adr/0001-mobile-framework.md), con revisión de Arquitectura aprobada con condiciones y validación experimental incompleta. La implementación y la liberación móvil no están autorizadas y se siguen en [#20](https://github.com/gaberse/learning-os/issues/20). El framework de escritorio se evaluará por separado en [#21](https://github.com/gaberse/learning-os/issues/21). |
+
+## Acceso a IA y público inicial
+
+La Product Owner aprobó PDR-030 a PDR-035 el 24 de diciembre de 2026 para [LOS-008](https://github.com/gaberse/learning-os/issues/8) y [LOS-009](https://github.com/gaberse/learning-os/issues/9). Precisan PDR-004 sin sustituirla. Tras las pruebas aprobó también la estrategia de [ADR-0002](../adr/0002-ai-access.md), con revisión de Arquitectura aprobada con ajustes menores. Los resultados y límites están en el [informe](../evidence/los-008-009/INFORME.md).
+
+| ID | Decisión aprobada | Aspectos pendientes |
+| --- | --- | --- |
+| PDR-030 | El intercambio manual con ChatGPT y Claude es la única vía de acceso a IA obligatoria del MVP. Las integraciones automáticas son opcionales y dependen de su viabilidad técnica, seguridad, elegibilidad y autorización del proveedor. El recorrido base no exige API de pago ni backend. | Contratos y skills en [LOS-011](https://github.com/gaberse/learning-os/issues/11). Sign in with ChatGPT y MCP local quedan opcionales condicionados, sin compromiso de implementación. |
+| PDR-031 | Ejecutar pruebas de concepto de intercambio manual, Sign in with ChatGPT y MCP local mediante Claude Desktop, con datos sintéticos. La integración mediante Claude Code CLI con la suscripción del usuario espera una aclaración oficial de Anthropic. | Pruebas ejecutadas salvo Claude Code CLI, que sigue pendiente. Costos sin verificar. |
+| PDR-032 | Investigar licencia, modelo comercial y distribución antes de decidir. El carácter público del repositorio no equivale a una licencia open source. | Investigación documental entregada. Decisión de la Product Owner pendiente. |
+| PDR-033 | Decidir después de las pruebas si se incorpora un puente local opcional o se espera al escritorio. Se mantiene web primero, sin puente local obligatorio. | Pruebas disponibles y decisión pendiente. No inicia [#21](https://github.com/gaberse/learning-os/issues/21). |
+| PDR-034 | Preparar una consulta oficial a Anthropic sobre el uso de Claude Code con las suscripciones de los usuarios. La Product Owner la revisa y la envía. | Consulta preparada. Envío y respuesta pendientes. |
+| PDR-035 | El público inicial del MVP son estudiantes adultos de 18 años o más. No se diseñan todavía recorridos para menores. | Condiciones para otros públicos. |
 
 ## Aprobación de las métricas
 

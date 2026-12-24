@@ -23,7 +23,7 @@ C01–C06 incorporan equivalencia asistida básica, incorporación selectiva y r
 
 El estudiante selecciona y autoriza el contexto pertinente de cursos, sesiones, bloques del cuaderno, conceptos y referencias a fuentes. Puede pedir explicaciones alternativas, ejemplos profesionales, preguntas socráticas, ejercicios y feedback. La salida distingue el material oficial, las afirmaciones del profesor y las explicaciones pedagógicas generadas. Se aplica la [metodología de tutoría y procedencia](../LEARNING.md#tutoría-contextual).
 
-El flujo manual del MVP permite preparar el contexto autorizado y la pregunta, llevarlos al asistente externo elegido por el estudiante y traer la respuesta de vuelta para revisarla en su sesión de estudio. BYOAI Subscription es un principio obligatorio. El recorrido manual funciona sin una API de pago. La conexión directa se condiciona a mecanismos oficiales y elegibilidad comprobada. MCP y acceso directo quedan sujetos a los spikes de [ChatGPT](https://github.com/gaberse/learning-os/issues/8) y [Claude](https://github.com/gaberse/learning-os/issues/9) y al [ADR-0002](../adr/0002-ai-access.md).
+El flujo manual del MVP permite preparar el contexto autorizado y la pregunta, llevarlos al asistente externo elegido por el estudiante y traer la respuesta de vuelta para revisarla en su sesión de estudio. BYOAI Subscription es un principio obligatorio. El recorrido manual funciona sin una API de pago. La conexión directa se condiciona a mecanismos oficiales y elegibilidad comprobada. MCP y acceso directo son opcionales y quedan sujetos a las condiciones del [ADR-0002](../adr/0002-ai-access.md).
 
 ## Gestión académica
 
