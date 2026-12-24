@@ -1,0 +1,31 @@
+{
+  "kind": "backup-manifest",
+  "contractVersion": "1.0.0",
+  "workspace": "workspace-a",
+  "records": [
+    {
+      "id": "source-v1",
+      "version": "1",
+      "type": "source-version",
+      "references": [],
+      "digest": "866fa30e6c4f6ee2420585dfcb9f2de63a322508e74f0f46673990550f756452"
+    },
+    {
+      "id": "notebook-1",
+      "version": "1",
+      "type": "notebook",
+      "references": [
+        "source-v1"
+      ],
+      "digest": "bb1e19fd1a4e29b4f64491b3857e162200b1ad868e3ed35873e7c4848c12ff12"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "attachment-1",
+      "sourceVersion": "source-v1",
+      "digest": "b56eb852766e84db544326eacc45c52b022a1277ca87826edf0c350f7df631ec",
+      "size": 16
+    }
+  ]
+}

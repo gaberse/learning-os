@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/processing-request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "processing-request"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "contextId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "skill": {
+      "$ref": "common.json#/$defs/skill"
+    },
+    "outputLanguage": {
+      "$ref": "common.json#/$defs/language"
+    },
+    "intent": {
+      "const": "lecture-processing"
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "requestId",
+    "contextId",
+    "skill",
+    "outputLanguage",
+    "intent"
+  ]
+}

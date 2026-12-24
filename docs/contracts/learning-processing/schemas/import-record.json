@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/import-record.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "import-record"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "transport": {
+      "type": "string",
+      "enum": [
+        "raw-json",
+        "json-fence",
+        "markdown-line-wrap"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "reference-adapter"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "duplicate",
+        "rejected"
+      ]
+    },
+    "originalId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/diagnostic"
+      },
+      "maxItems": 100
+    },
+    "revisionId": {
+      "$ref": "common.json#/$defs/id"
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "requestId",
+    "transport",
+    "channel",
+    "status",
+    "diagnostics"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "received",
+              "duplicate"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "revisionId"
+        ],
+        "properties": {
+          "revisionId": true
+        }
+      }
+    }
+  ]
+}

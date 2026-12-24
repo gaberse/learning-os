@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/backup-manifest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "backup-manifest"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "workspace": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "version": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "type": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/$defs/id"
+            },
+            "maxItems": 100
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "type",
+          "references",
+          "digest"
+        ]
+      },
+      "maxItems": 1000
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "sourceVersion": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "id",
+          "sourceVersion",
+          "digest",
+          "size"
+        ]
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "workspace",
+    "records",
+    "attachments"
+  ]
+}

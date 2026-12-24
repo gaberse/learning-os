@@ -1,0 +1,29 @@
+
+> test
+> node --test
+
+✔ E4 / C9 — restaura inventario exacto e idempotente (4.648625ms)
+✔ E4 / C9 — un manifiesto coherente con un extra no autoriza ese extra (0.280125ms)
+✔ E4 / C9 — entradas inválidas: duplicados, bytes alterados, extras, relaciones, versiones y recursos (0.669875ms)
+✔ E4 / C9 — aborto, escritura concurrente y revocación conservan el estado válido (0.254167ms)
+✔ E1 — esquemas, Cornell, revisión exacta y vista sin respuesta (6.842959ms)
+✔ E2 — faltantes y conflicto visibles; parcial exige aprobación exacta (1.473416ms)
+✔ E2 — borrador insuficiente e incumplimiento estructural bloquean (0.685167ms)
+✔ E2 — sustento insuficiente y calidad humana son independientes de la forma (0.486459ms)
+✔ E3 — JSON íntegro, bloque único, Unicode y LaTeX conservan valores y original (0.708292ms)
+✔ E3 — envoltorio Markdown conocido y rechazo de ambigüedad (0.941917ms)
+✔ E4 — importación equivalente y cambios materiales mantienen identidad y aprobación separadas (1.136959ms)
+✔ E4 — aborto, reintento y compare-and-set conservan estado válido (1.304417ms)
+✔ E5 — selección mínima, centinelas e instrucciones de fuente permanecen como datos (0.365375ms)
+✔ E5 — denegación, incertidumbre y revocación verificadas en cada operación (0.763416ms)
+✔ E5 — rechazo de autoridad, alcance, correlación, rutas o entradas abusivas (0.631333ms)
+✔ E5 — render pasivo y retención de original independiente (0.473375ms)
+✔ E7 — cuaderno, anotaciones, aviso, incorporación, reanclaje y evidencia separada (1.205083ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.815916

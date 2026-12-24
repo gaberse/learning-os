@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/candidate-learning-unit.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "candidate-learning-unit"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "contextId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "skill": {
+      "$ref": "common.json#/$defs/skill"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/objective"
+      },
+      "maxItems": 100
+    },
+    "cornell": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/cornell"
+      },
+      "maxItems": 100
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description"
+        ]
+      },
+      "maxItems": 100
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 4000
+    },
+    "recall": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/recall"
+      },
+      "maxItems": 100
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/exercise"
+      },
+      "maxItems": 100
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "provenance": {
+            "$ref": "common.json#/$defs/provenance"
+          },
+          "kind": {
+            "$ref": "common.json#/$defs/claimKind"
+          },
+          "proposedSupport": {
+            "type": "string",
+            "enum": [
+              "proposed-support",
+              "insufficient",
+              "conflict",
+              "unverified"
+            ]
+          },
+          "references": {
+            "$ref": "common.json#/$defs/references"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "provenance",
+          "kind",
+          "proposedSupport",
+          "references"
+        ]
+      },
+      "maxItems": 100
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/coverage"
+      },
+      "maxItems": 32
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/gap"
+      },
+      "maxItems": 100
+    },
+    "extras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "explanation",
+              "teacher-example",
+              "generated-example",
+              "concept-relationship",
+              "common-error",
+              "professional-application",
+              "proposed-task",
+              "open-question",
+              "visual-descriptor"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "claimIds": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/$defs/id"
+            },
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ]
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "requestId",
+    "contextId",
+    "skill",
+    "scope",
+    "objectives",
+    "cornell",
+    "concepts",
+    "summary",
+    "recall",
+    "exercises",
+    "claims",
+    "coverage",
+    "gaps",
+    "extras"
+  ]
+}
