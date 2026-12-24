@@ -35,11 +35,12 @@ El grado de certeza de una fecha distingue plazos confirmados, ventanas estimada
 
 1. **Primer incremento vertical.** Partir de un paquete con fuentes autorizadas. Obtener una unidad de aprendizaje mediante el recorrido manual, validar esquema y referencias, revisarla y aprobarla explícitamente antes de publicarla en el cuaderno. Consultarla, realizar una práctica y comprobar que su evidencia persiste al reabrir la sesión. El estado de la unidad y la evidencia de aprendizaje se comprueban por separado.
 2. **Completar el MVP.** Ampliar el recorrido hasta el mínimo de M01–M10, incluida tutoría manual, gestión académica, portabilidad e interfaz bilingüe. Esta secuencia orienta el alcance. La priorización detallada y la línea base de implementación siguen su proceso de aprobación en [LOS-013](https://github.com/gaberse/learning-os/issues/13).
-3. **Incrementos posteriores.** Aplicaciones móviles React Native. Su entrega depende de la evaluación técnica correspondiente.
+3. **Incrementos posteriores.** Escritorio instalable y móvil, sin orden relativo definido. [PDR-029](PRODUCT_DECISIONS.md#estrategia-multiplataforma) registra el roadmap. [ADR-0001](../adr/0001-mobile-framework.md) recoge la selección móvil y sus puertas. Escritorio conserva un spike independiente.
 
 ## Exclusiones del MVP inicial
 
-- Lanzamiento móvil nativo y sincronización automática universal en la nube.
+- Lanzamiento de clientes instalables de escritorio y móvil.
+- Sincronización automática universal en la nube.
 - LMS institucional, colaboración en tiempo real y red social.
 - Marketplace de skills y modelo fundacional propio.
 - Chatbot de propósito general y agentes autónomos.

@@ -36,3 +36,5 @@ Se conserva el texto e identificador de la línea base. El registro de cambios i
 ## Alcance aprobado posterior a v0.2
 
 [PDR-023 a PDR-028](product/PRODUCT_DECISIONS.md#decisiones-de-alcance-aprobadas-en-los-005) registran el alcance C01–C06. Su incorporación queda registrada en la [SRS v0.3 aprobada](requirements/SRS.md). Las definiciones FR-01 a FR-08 y los KPI canónicos conservan su significado.
+
+[PDR-029](product/PRODUCT_DECISIONS.md#estrategia-multiplataforma) registra el roadmap web, escritorio y móvil. Conserva la prioridad web de PDR-003 y deja los clientes instalables para después del MVP. [ADR-0001](adr/0001-mobile-framework.md) recoge la decisión móvil posterior referenciada por FR-08 y el trabajo de validación diferido.

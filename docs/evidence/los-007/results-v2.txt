@@ -1,0 +1,92 @@
+LOS-007 · Remediación dirigida tras revisión independiente
+Sesión: 2026-12-23 a 2026-12-24 · zona horaria omitida · Mac arm64
+Estado: BLOCKED para recomendar un framework.
+Producto y Arquitectura aceptaron la evidencia parcial. A petición de la Product Owner, se deja R01 pendiente. No se cambió red del Mac, no se usó sudo ni se conectó un dispositivo físico. Se conserva la matriz 0–4.
+
+1. Baseline y reproducibilidad
+==============================
+HEAD local, origin/main y referencia GitHub en 0160b9a09bdf6846db9d05e9fbb477c325b7595f. Working tree limpio. LOS-007 (#7) sigue abierta; LOS-004 (#4) cerrada. No se publicó ni se inició LOS-008.
+Paquete v1 corroborado byte a byte contra Downloads: SHA-256 57c83bcddad19fbcb5ac4f3bec8bb4afe1130fb6d6ca66e69f896c035a125a07. Reutilizados los proyectos, fixture F1/F2/F3, oráculo y lockfiles. A/B mantienen RN 0.88.2 y React 19.3.0; A mantiene CLI 20.2.0 y B Expo 58.1.5. C: Expo selectivo 58.1.5 sobre A. Node aislado 22.24.0, iOS Simulator 27.2, AVD ARM64 API 37. El ensayo de parches R06 solo ocurre en copias, con restauración posterior de los pins.
+La instrumentación v2 añade verificación exacta de fixtures, falta sintética de confirmación de escritura e I/O medido en rutas de prueba. No define formatos o mecanismos de producto. Las fuentes y salidas están separadas de la baseline.
+
+2. Matriz de resolución R01–R07
+===============================
+R01 | PENDIENTE POR DECISIÓN DE REVISIÓN. El control positivo desde Simulator respondió HTTP 200 en dos destinos. No se ejecutó un control negativo ni se desactivó la red. La ejecución Release autónoma sin Metro está documentada por separado. Procedimiento reversible, fuente de sonda y comandos en scripts/ios-network-probe/ y r01-online-control.log.
+R02 | Lectura exacta con selector iOS F1/F3: A PASS, B PASS, C PASS. Los XCTest de A/B también importaron dos veces F2 y la comprobación independiente de valores y relaciones fue PASS. Exportación a destino sintético A PASS, B PASS. Restauración en limpio con rechazo de inválido y comparación A PASS, B PASS. Ver r02-ios-*.log y r02-ios-content.txt.
+R03 | Ejecución Debug iOS A PASS con captura v1, B PASS con XCTest y URL manual 127.0.0.1:8082 en development client. Android A PASS, B PASS (UI del app, no resultado de am start sin pantalla). Builds Release A/B ya verificados en ambos perfiles. Sin servicios comerciales obligatorios.
+R04 | Android. Ver resultados separados abajo. El corte simulado se provoca tras escribir y sincronizar el archivo temporal de AtomicFile, antes de confirmar la transacción. Se termina el proceso y se compara el trabajo persistente. El proveedor SAF sintético lista un archivo que rechaza el permiso al abrir y uno que responde como movido antes de abrir. El aislamiento verificado es a nivel del fixture/workspace; no equivale a una auditoría de autorización de producto.
+R05 | Artefacto Expo generado en la copia independiente: Swift iOS PASS, Kotlin Android PASS. Pruebas sobre instalaciones del artefacto regenerado, no sobre el original. r05-generated-state.log incluye SHA-256 y flags. Antes de pods, la comparación v1 registró que el plist regenerado carecía de RCTNewArchEnabled. Después de pod install ambos plists y el artefacto iOS tienen true. React Native ejecuta set_RCTNewArchEnabled_in_info_plist en post_install; Android regenerado registra newArchEnabled=true. Es una diferencia de etapa de generación, sin prueba de equivalencia binaria.
+R06 | Ensayo acotado de actualización/restauración: A PASS (CLI 20.1.3 → 20.2.0), B PASS (Expo 58.1.4 → 58.1.5). npm ci y bundle de producción iOS/Android en ambos extremos; manifests y locks previos restaurados byte a byte. React Native quedó en 0.88.2. Los logs y locks de ambas copias están incluidos. Compilación Android en candidato/retorno A PASS, B PASS. Compilación iOS en candidato/retorno A PASS, B PASS. Instalación y datos en iOS A PASS, B PASS. Instalación y lectura del fixture en Android A PASS, B PASS. Comparación exacta postinstalación en iOS. En Android la comprobación de la aplicación cubre conteo y primer valor esperado.
+R07 | Builds y pruebas de recurso separadas por plataforma. Valores brutos y medianas abajo. Los casos que dejaron de poder completarse por navegación del harness quedan NOT VERIFIED. No se atribuyen diferencias exclusivamente al framework.
+
+Resultados Android R04
+-----------------------
+corte y reapertura | A PASS | B PASS
+versión inválida | A PASS | B PASS
+relación rota | A PASS | B PASS
+workspace externo | A PASS | B PASS
+duplicado | A PASS | B PASS
+denegación SAF | A PASS | B PASS
+Reinicio del AVD y lectura posterior | PASS en ambos perfiles.
+fuente desaparecida SAF | A PASS | B PASS
+extra frente a inventario exacto | A NOT VERIFIED | B PASS
+Android A: repeticiones exactas F1/F3 3/6 verificadas; logs conservan los intentos no resueltos.
+Android B: repeticiones exactas F1/F3 3/6 verificadas; logs conservan los intentos no resueltos.
+A y B pasaron los casos SAF con el proveedor propio. A informó Unexpected records ante el fixture adicional en el reintento. La observación del estado tras ese rechazo no se confirmó en ese pase. B conservó su estado en la prueba exacta. La prueba de corte y workspace se verificó por separado en ambos.
+C: conserva la regresión Android v1 de selección, cancelación, almacenamiento y llamada Kotlin. v2 verifica el selector y equivalencia de contenido en iOS y un pase aislado F1/F3 exacto en Android. Se mantuvo acotada y sin puntaje global.
+
+3. Gates y criterios de aceptación
+==================================
+G1 A PASS; B PASS. Builds/simulador/emulador Debug y Release, según el resultado por perfil.
+G2 A/B NOT VERIFIED. Falta T3 iOS aislado. La persistencia verificada y el bundle autónomo no cubren ese requisito. La cobertura completa de respaldo está desglosada arriba.
+G3 A/B PASS. Núcleo TypeScript byte a byte preservado y sondas Swift/Kotlin verificadas. C también invoca los puentes en su cobertura acotada.
+G4 A PASS; B PASS. Reconstrucción e instalación/configuración recuperables en los perfiles simulados con fixture conocido; no cubre migraciones del producto ni actualizaciones comerciales.
+AC1 PASS a nivel experimental (prototipos iOS/Android con núcleo idéntico). AC2 parcial, sujeto a G2 y rutas negativas por plataforma. AC3 documentado con recomendación diferida, pendiente de criterio de cierre. DoD sin publicación y autorización de cierre.
+
+4. Matriz original 0–4
+======================
+Variante A — intervalo 42.50–100. NE no equivale a fallo. Sin recomendación con G2 pendiente.
+  Persistencia y archivos (25%)  NE/1/NE/NE
+  Control nativo (20%)  1/1/NE/NE
+  Mantenimiento (15%)  1/NE/NE/NE
+  Núcleo TypeScript (15%)  1/1/1/1
+  Experiencia de desarrollo (10%)  1/NE/NE/NE
+  Build y distribución (10%)  1/1/NE/NE
+  Rendimiento y recursos (5%)  NE/NE/NE/NE
+Variante B — intervalo 50.00–100. NE no equivale a fallo. Sin recomendación con G2 pendiente.
+  Persistencia y archivos (25%)  NE/1/NE/NE
+  Control nativo (20%)  1/1/1/NE
+  Mantenimiento (15%)  1/NE/NE/NE
+  Núcleo TypeScript (15%)  1/1/1/1
+  Experiencia de desarrollo (10%)  1/NE/NE/NE
+  Build y distribución (10%)  1/1/1/NE
+  Rendimiento y recursos (5%)  NE/NE/NE/NE
+No se pondera C. Los puntos de una categoría se cuentan solo si hay evidencia para todos los perfiles exigidos. G2 permanece no compensable.
+
+5. Mediciones y sensibilidad
+============================
+iOS XCTest LaunchMetric (testCommunityLaunchMetric, segundos): n=10, mediana=2.2796, rango=2.2165–2.6129, brutos=[2.612916, 2.452788, 2.484183, 2.281698, 2.257421, 2.2775, 2.252299, 2.263624, 2.289611, 2.216467].
+iOS XCTest LaunchMetric (testExpoLaunchMetric, segundos): n=10, mediana=1.5968, rango=1.5571–1.7668, brutos=[1.613268, 1.557101, 1.638384, 1.561496, 1.559592, 1.567301, 1.766765, 1.604564, 1.589041, 1.624868].
+ios A / 10 registros / parse+escritura ms: brutos [2, 0, 0], mediana 0, rango 0–2.
+ios A / 10 registros / lectura+serialización ms: brutos [0, 0, 0], mediana 0, rango 0–0.
+ios A / 1000 registros / parse+escritura ms: brutos [12, 12, 12], mediana 12, rango 12–12.
+ios A / 1000 registros / lectura+serialización ms: brutos [10, 11, 12], mediana 11, rango 10–12.
+ios A / 10000 registros / parse+escritura ms: brutos [160, 191, 253], mediana 191, rango 160–253.
+ios A / 10000 registros / lectura+serialización ms: brutos [157, 179, 291], mediana 179, rango 157–291.
+ios B / 10 registros / parse+escritura ms: brutos [2, 1, 1], mediana 1, rango 1–2.
+ios B / 10 registros / lectura+serialización ms: brutos [0, 0, 0], mediana 0, rango 0–0.
+ios B / 1000 registros / parse+escritura ms: brutos [18, 17, 17], mediana 17, rango 17–18.
+ios B / 1000 registros / lectura+serialización ms: brutos [16, 16, 16], mediana 16, rango 16–16.
+ios B / 10000 registros / parse+escritura ms: brutos [228, 215, 267], mediana 228, rango 215–267.
+ios B / 10000 registros / lectura+serialización ms: brutos [217, 238, 303], mediana 238, rango 217–303.
+El benchmark F2 mide trabajo local sin contar la selección interactiva ni el proveedor de archivos. Sus datos no se presentan como tiempo de exportación completa al usuario. Sin pruebas de memoria estable posterior a carga de la misma cobertura en ambos SO.
+La serie de arranques iOS, si completada, usa XCTest AppLaunch. La serie de builds y las mediciones Android previas conservan sus números y sus flags en el informe v1. Tres pares iOS limpia/incremental y Android app-clean/incremental. En Android, v1 obtuvo 336 ms (A) y 383,5 ms (B) de mediana de arranque; PSS 42.264 vs 70.003 KiB y APK 18.932.250 vs 32.296.163 bytes. Son valores de estas pilas y revisiones, no una inferencia universal.
+Análisis de sensibilidad: con tolerancias 5%/10% Android favorece A en los proxies de arranque, PSS y tamaño. Con 15%, B entra en arranque. En la serie iOS, B obtuvo menor mediana de arranque que A. XCTest AppLaunch y am start describen mediciones distintas por plataforma. Los intervalos ponderados se superponen y el menor tamaño no compensa el gate de aislamiento. A implica mantener configuración nativa; B exige controlar la regeneración y las dependencias del template; C añade costo manual (escenas iOS) para reutilizar módulos selectivos.
+
+6. Handoff y archivos
+=====================
+Borrador ADR actualizado en evidence/remediation/ADR-0001-draft-v2.md. Se conserva el diff PDR-029 y el borrador de issue de escritorio del paquete v1. No se adoptó framework.
+Reproducción en evidence/remediation/REPRODUCE-v2.md. La limpieza se registra en ios-cleanup.log y android-cleanup.log. Siguiente paso cuando se autorice: T3 iOS aislado con los controles descritos, completar cualquier caso restante del informe y volver a revisar G1/G2/G4. El issue sigue abierto y no se publica un handoff en GitHub por la restricción de no publicar.
+Referencias: https://github.com/gaberse/learning-os/issues/7 · https://developer.apple.com/documentation/xcode/testing-a-release-build · https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/iOS_Simulator_Guide/TestingontheiOSSimulator/TestingontheiOSSimulator.html · https://docs.expo.dev/workflow/continuous-native-generation/
+
+BLOCKED

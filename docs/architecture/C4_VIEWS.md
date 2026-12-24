@@ -28,19 +28,21 @@ flowchart LR
     assistant["Asistente externo"]
     files["Originales y destino de respaldo externos"]
     subgraph clientBoundary["Learning OS MVP · entorno local del usuario"]
-        web["Aplicación web · React como dirección"]
+        web["Aplicación web · React y TypeScript"]
         store[("Almacén local · responsabilidad lógica")]
         web <-->|"TB-02 · datos operativos autorizados"| store
     end
     staticHost["Distribución estática · opcional"]
     subgraph future["Fuera del MVP"]
-        futureMobile["Aplicación móvil · React Native como dirección"]
+        futureMobile["Cliente móvil · React Native Community CLI"]
+        futureDesktop["Cliente de escritorio instalable · framework pendiente"]
     end
     student <-->|"TB-01 · opera y revisa en su workspace"| web
     student <-->|"TB-04 · intercambio manual explícito"| assistant
     web <-->|"TB-03 · originales y respaldos permitidos"| files
     staticHost -.->|"TB-07 · entrega y actualización de artefactos"| web
     student -.->|"Uso futuro · sin dependencia del MVP"| futureMobile
+    student -.->|"Uso futuro · sin dependencia del MVP"| futureDesktop
 ```
 
 | Elemento | Ejecución y responsabilidad |
@@ -48,7 +50,7 @@ flowchart LR
 | Aplicación web | En el navegador del dispositivo. Aloja presentación, aplicación, dominio y adaptadores del cliente. El recorrido manual opera sin backend de producto obligatorio. |
 | Almacén local | Queda dentro del entorno del cliente en esta vista. Se dibuja como contenedor lógico de datos para mostrar TB-02, sin comprometer un servicio separado ni un formato físico. Conserva datos operativos autorizados y distingue referencias externas. |
 | Distribución estática | Puede entregar la aplicación y sus actualizaciones al cliente a través de TB-07. Se muestra fuera de la frontera local. Distribuir código ejecutable genera confianza sobre lo que corre en el cliente, aunque el servicio de distribución no custodie cuadernos. Hosting y mecanismo de entrega o actualización quedan pendientes. |
-| Cliente móvil | Contenedor futuro, fuera del MVP mostrado. Ejecutaría su propio cliente y adaptadores. Reutilización y persistencia se evalúan en LOS-007/010; compartir código no comparte los datos de cada cliente. |
+| Clientes instalables futuros | Móvil y escritorio quedan fuera del MVP, sin orden relativo, según [PDR-029](../product/PRODUCT_DECISIONS.md#estrategia-multiplataforma). Cada cliente alojaría el núcleo TypeScript embebido y sus adaptadores. Compartir código no comparte datos. La selección móvil y sus puertas están en [ADR-0001](../adr/0001-mobile-framework.md). Escritorio mantiene una evaluación separada. |
 | Entorno externo | Archivos originales, destino de respaldo y asistente permanecen externos. Una copia gestionada o un respaldo no transfiere el control del workspace al proveedor. |
 
 El estudiante revisa el paquete preparado en el cliente y lleva el resultado al importador local. Las flechas C1 y C2 muestran interacciones en ejecución o transferencias; las discontinuas marcan relaciones opcionales, condicionales o futuras. La flecha con el almacén muestra una interacción local. C3 separa las dependencias de código. El núcleo embebido, el importador y los selectores de archivos se muestran en C3. Las fronteras de confianza también pueden existir entre responsabilidades del mismo proceso.
