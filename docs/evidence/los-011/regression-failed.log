@@ -1,0 +1,58 @@
+
+> test
+> node --test
+
+<worktree>/experiments/los-011/node_modules/ajv/dist/compile/util.js:174
+        throw new Error(msg);
+              ^
+
+Error: strict mode: required property "revisionId" is not defined at "https://learning-os.example/contracts/1.0.0/import-record.json#/allOf/0/then" (strictRequired)
+    at checkStrictMode (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/util.js:174:15)
+    at Object.code (<worktree>/experiments/los-011/node_modules/ajv/dist/vocabularies/validation/required.js:33:48)
+    at keywordCode (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:464:13)
+    at <worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:222:17
+    at CodeGen.code (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:439:13)
+    at CodeGen.block (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:568:18)
+    at iterateKeywords (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:219:9)
+    at groupKeywords (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:200:13)
+    at <worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:192:13
+    at CodeGen.code (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:439:13)
+
+Node.js v26.13.0
+✖ backup.test.mjs (63.579ms)
+<worktree>/experiments/los-011/node_modules/ajv/dist/compile/util.js:174
+        throw new Error(msg);
+              ^
+
+Error: strict mode: required property "revisionId" is not defined at "https://learning-os.example/contracts/1.0.0/import-record.json#/allOf/0/then" (strictRequired)
+    at checkStrictMode (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/util.js:174:15)
+    at Object.code (<worktree>/experiments/los-011/node_modules/ajv/dist/vocabularies/validation/required.js:33:48)
+    at keywordCode (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:464:13)
+    at <worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:222:17
+    at CodeGen.code (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:439:13)
+    at CodeGen.block (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:568:18)
+    at iterateKeywords (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:219:9)
+    at groupKeywords (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:200:13)
+    at <worktree>/experiments/los-011/node_modules/ajv/dist/compile/validate/index.js:192:13
+    at CodeGen.code (<worktree>/experiments/los-011/node_modules/ajv/dist/compile/codegen/index.js:439:13)
+
+Node.js v26.13.0
+✖ processing.test.mjs (62.304291ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.576542
+
+✖ failing tests:
+
+test at backup.test.mjs:1:1
+✖ backup.test.mjs (63.579ms)
+  'test failed'
+
+test at processing.test.mjs:1:1
+✖ processing.test.mjs (62.304291ms)
+  'test failed'

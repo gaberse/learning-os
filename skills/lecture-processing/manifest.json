@@ -1,0 +1,17 @@
+{
+  "kind": "skill-manifest",
+  "contractVersion": "1.0.0",
+  "skill": {"id": "lecture-processing", "version": "1.0.0"},
+  "languages": ["es", "en"],
+  "contracts": [
+    {"kind": "authorized-context", "version": "1.0.0"},
+    {"kind": "processing-request", "version": "1.0.0"},
+    {"kind": "candidate-learning-unit", "version": "1.0.0"}
+  ],
+  "resources": [
+    {"role": "instructions", "path": "SKILL.md"},
+    {"role": "references-and-examples", "path": "REFERENCES.md"},
+    {"role": "rubric", "path": "RUBRIC.md"}
+  ],
+  "externalScripts": false
+}

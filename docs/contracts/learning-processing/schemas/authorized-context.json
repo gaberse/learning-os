@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/authorized-context.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "authorized-context"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "contextId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "language": {
+          "$ref": "common.json#/$defs/language"
+        }
+      },
+      "required": [
+        "scope",
+        "language"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "alias": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "version": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "transcript",
+              "slides",
+              "pdf",
+              "syllabus",
+              "rubric",
+              "assignment",
+              "notes",
+              "other"
+            ]
+          },
+          "provenance": {
+            "$ref": "common.json#/$defs/provenance"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "missing"
+            ]
+          },
+          "excerpts": {
+            "type": "array",
+            "items": {
+              "$ref": "common.json#/$defs/excerpt"
+            },
+            "maxItems": 80
+          }
+        },
+        "required": [
+          "alias",
+          "version",
+          "media",
+          "provenance",
+          "status",
+          "excerpts"
+        ]
+      },
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "contextId",
+    "session",
+    "sources"
+  ]
+}

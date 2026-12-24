@@ -1,0 +1,42 @@
+{
+  "kind": "candidate-learning-unit",
+  "contractVersion": "1.0.0",
+  "requestId": "request-q",
+  "contextId": "context-q",
+  "skill": {
+    "id": "lecture-processing",
+    "version": "1.0.0"
+  },
+  "scope": "Orden en una cola FIFO",
+  "objectives": [],
+  "cornell": [],
+  "concepts": [],
+  "summary": "",
+  "recall": [],
+  "exercises": [],
+  "claims": [],
+  "coverage": [
+    {
+      "source": "src-a",
+      "version": "version-a",
+      "status": "used"
+    },
+    {
+      "source": "src-b",
+      "version": "version-b",
+      "status": "used"
+    },
+    {
+      "source": "src-c",
+      "version": "version-c",
+      "status": "missing"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "insufficient",
+      "detail": "El material no basta para producir notas y práctica."
+    }
+  ],
+  "extras": []
+}

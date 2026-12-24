@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/skill-manifest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "skill-manifest"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "skill": {
+      "$ref": "common.json#/$defs/skill"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/language"
+      },
+      "maxItems": 20
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "version": {
+            "$ref": "common.json#/$defs/version"
+          }
+        },
+        "required": [
+          "kind",
+          "version"
+        ]
+      },
+      "maxItems": 10
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?:[a-zA-Z0-9_][a-zA-Z0-9_.-]*/)*[a-zA-Z0-9_][a-zA-Z0-9_.-]*$",
+            "maxLength": 250
+          }
+        },
+        "required": [
+          "role",
+          "path"
+        ]
+      },
+      "maxItems": 32
+    },
+    "externalScripts": {
+      "const": false
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "skill",
+    "languages",
+    "contracts",
+    "resources",
+    "externalScripts"
+  ]
+}

@@ -13,3 +13,5 @@ El [alcance del MVP](product/MVP_SCOPE.md#tutoría-contextual) describe los modo
 Procesamiento y aprendizaje independientes. Registrar respuestas y evidencia, no inferir dominio por lectura. Repasos sugeridos 1/3/7/14/30 días ajustables; algoritmo definitivo pendiente. Las anotaciones del estudiante sobreviven a reprocesamientos.
 ## Skills
 SKILL.md portable, referencias, esquemas, ejemplos y pruebas. Cada ejecución guarda versión, fuentes y modelo cuando disponible. El mismo importador y validador se usa para todos los asistentes.
+
+El [perfil de intercambio de LOS-011](contracts/learning-processing/SPECIFICATION.md) y su [skill declarativa](../skills/lecture-processing/SKILL.md) convierten esta metodología en una candidata revisable. Los mínimos de publicación y las secciones opcionales se rigen por PDR-045. Publicar requiere revisión humana, y la práctica del estudiante sigue siendo una operación independiente.

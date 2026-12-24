@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/validation-report.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "validation-report"
+    },
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "revisionId": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/diagnostic"
+      },
+      "maxItems": 201
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claimId": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "support": {
+            "$ref": "common.json#/$defs/supportState"
+          }
+        },
+        "required": [
+          "claimId",
+          "support"
+        ]
+      },
+      "maxItems": 100
+    },
+    "eligibility": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "partial",
+        "complete"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "contractVersion",
+    "revisionId",
+    "diagnostics",
+    "claims",
+    "eligibility"
+  ]
+}

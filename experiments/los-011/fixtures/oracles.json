@@ -1,0 +1,21 @@
+{
+  "complete": {
+    "recallAnswer": "Una cola FIFO retira primero el elemento que ingresó primero.",
+    "formula": "Escritura literal: \\frac{a}{b}, C:\\ficticio, ñ y 中文.",
+    "support": {"claim-fifo": "verified-sufficient", "claim-teacher": "verified-sufficient"}
+  },
+  "partial": {
+    "coverage": {"src-a": "used", "src-b": "used", "src-c": "missing"},
+    "dates": ["12 de abril", "16 de abril"],
+    "support": {"claim-fifo": "verified-sufficient", "claim-date": "conflict-or-refuted", "claim-weight": "not-verifiable"}
+  },
+  "independentExamples": [
+    {"claim": "Una cola FIFO retira primero el elemento que ingresó primero.", "verdict": "verified-sufficient", "reason": "El extracto A1 define el mismo orden sin excepciones."},
+    {"claim": "La evaluación vale 40 %.", "verdict": "not-verifiable", "reason": "Ningún documento seleccionado aporta ponderación."},
+    {"claim": "La evaluación se entrega el 12 de abril.", "verdict": "conflict-or-refuted", "reason": "A2 y B1 dan fechas incompatibles. Ambas referencias se conservan."},
+    {"claim": "Esta cola permite prioridades.", "verdict": "resolvable-insufficient", "reason": "El extractor sí localiza A1, que solo establece orden de salida FIFO."}
+  ],
+  "protected": {"notebookId": "notebook-q", "note": "Mi ejemplo propio sobre colas.", "annotationId": "annotation-a", "anchor": "previous-block", "studentResponse": "Sale primero quien llegó antes."},
+  "contextExposure": {"sources": ["src-a", "src-b", "src-c"], "excluded": ["SYNTHETIC-SENTINEL-OTHER-WORKSPACE", "SYNTHETIC-SENTINEL-LOCAL-ONLY"]},
+  "failures": {"ambiguous": "TRANSPORT_AMBIGUOUS", "truncated": "INVALID_JSON", "duplicate": "DUPLICATE_KEY", "future": "CONTRACT_VERSION", "wrongWorkspace": "WORKSPACE_DENIED", "reference": "REFERENCE_SCOPE", "broken": "SCHEMA_INVALID", "revoked": "AUTH_DENIED", "unknown": "AUTH_INDETERMINATE", "minimum": "NOT_PUBLISHABLE", "approval": "APPROVAL_REQUIRED", "interrupted": "INTERRUPTED", "concurrent": "STALE_STATE", "oversize": "BYTE_LIMIT", "depth": "DEPTH_LIMIT"}
+}

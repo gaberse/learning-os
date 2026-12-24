@@ -1,0 +1,12 @@
+{
+  "kind": "processing-request",
+  "contractVersion": "1.0.0",
+  "requestId": "request-q",
+  "contextId": "context-q",
+  "skill": {
+    "id": "lecture-processing",
+    "version": "1.0.0"
+  },
+  "outputLanguage": "es",
+  "intent": "lecture-processing"
+}

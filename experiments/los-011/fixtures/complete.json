@@ -1,0 +1,108 @@
+{
+  "kind": "candidate-learning-unit",
+  "contractVersion": "1.0.0",
+  "requestId": "request-q",
+  "contextId": "context-q",
+  "skill": {
+    "id": "lecture-processing",
+    "version": "1.0.0"
+  },
+  "scope": "Orden en una cola FIFO",
+  "objectives": [
+    {
+      "id": "objective-fifo",
+      "text": "Explicar y aplicar el orden FIFO.",
+      "origin": "proposed",
+      "references": []
+    }
+  ],
+  "cornell": [
+    {
+      "id": "block-fifo",
+      "cue": "¿Qué significa FIFO?",
+      "notes": "El primer elemento que ingresa es el primero en salir.",
+      "claimIds": [
+        "claim-fifo"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-fifo",
+      "label": "FIFO",
+      "description": "Orden de llegada aplicado a la salida."
+    }
+  ],
+  "summary": "Una cola FIFO prioriza el orden de llegada.",
+  "recall": [
+    {
+      "id": "recall-fifo",
+      "question": "¿Qué elemento sale primero de una cola FIFO?",
+      "modelAnswer": "Una cola FIFO retira primero el elemento que ingresó primero.",
+      "objectiveId": "objective-fifo"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise-fifo",
+      "kind": "transfer",
+      "prompt": "Modela la atención de tres solicitudes en orden de llegada.",
+      "objectiveId": "objective-fifo"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-fifo",
+      "text": "Una cola FIFO retira primero el elemento que ingresó primero.",
+      "provenance": "official-material",
+      "kind": "source-fact",
+      "proposedSupport": "proposed-support",
+      "references": [
+        {
+          "source": "src-a",
+          "version": "version-a",
+          "excerpt": "a1"
+        }
+      ]
+    },
+    {
+      "id": "claim-teacher",
+      "text": "El profesor ejemplificó una fila de atención.",
+      "provenance": "teacher-statement",
+      "kind": "teacher-attribution",
+      "proposedSupport": "proposed-support",
+      "references": [
+        {
+          "source": "src-b",
+          "version": "version-b",
+          "excerpt": "b2"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "source": "src-a",
+      "version": "version-a",
+      "status": "used"
+    },
+    {
+      "source": "src-b",
+      "version": "version-b",
+      "status": "used"
+    },
+    {
+      "source": "src-c",
+      "version": "version-c",
+      "status": "not-relevant"
+    }
+  ],
+  "gaps": [],
+  "extras": [
+    {
+      "id": "extra-notation",
+      "kind": "explanation",
+      "text": "Escritura literal: \\frac{a}{b}, C:\\ficticio, ñ y 中文."
+    }
+  ]
+}

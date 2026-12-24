@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-os.example/contracts/1.0.0/common.json",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8}){0,4}$"
+    },
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "page"
+            },
+            "number": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "kind",
+            "number"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "slide"
+            },
+            "number": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            }
+          },
+          "required": [
+            "kind",
+            "number"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "section"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "kind",
+            "label"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "segment"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "time"
+            },
+            "startMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "endMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "kind",
+            "startMs"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "rubric-item"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "kind",
+            "label"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "anchor"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ]
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "excerpt": {
+          "$ref": "common.json#/$defs/id"
+        }
+      },
+      "required": [
+        "source",
+        "version",
+        "excerpt"
+      ]
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/reference"
+      },
+      "maxItems": 30
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "official-material",
+        "teacher-statement",
+        "personal-contribution",
+        "inference",
+        "generated-elaboration"
+      ]
+    },
+    "claimKind": {
+      "type": "string",
+      "enum": [
+        "source-fact",
+        "academic-requirement",
+        "date",
+        "weight",
+        "teacher-attribution",
+        "pedagogical-example"
+      ]
+    },
+    "supportState": {
+      "type": "string",
+      "enum": [
+        "verified-sufficient",
+        "resolvable-insufficient",
+        "conflict-or-refuted",
+        "not-verifiable"
+      ]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "transport",
+            "syntax",
+            "contract",
+            "domain",
+            "authorization",
+            "reference",
+            "semantics",
+            "review",
+            "publish",
+            "restore"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "blocking",
+            "omission",
+            "unverified",
+            "info"
+          ]
+        },
+        "pointer": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(?:/.*)?$"
+        }
+      },
+      "required": [
+        "code",
+        "phase",
+        "severity",
+        "pointer"
+      ]
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/version"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "excerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "locator": {
+          "$ref": "common.json#/$defs/locator"
+        },
+        "extraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "verbatim",
+                "ocr",
+                "transcript",
+                "manual-extract"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "maxItems": 12
+            }
+          },
+          "required": [
+            "method",
+            "limitations"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "official",
+            "inferred",
+            "proposed"
+          ]
+        },
+        "references": {
+          "$ref": "common.json#/$defs/references"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "origin",
+        "references"
+      ]
+    },
+    "cornell": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "cue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "id",
+        "cue",
+        "notes",
+        "claimIds"
+      ]
+    },
+    "recall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "objectiveId": {
+          "$ref": "common.json#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "modelAnswer",
+        "objectiveId"
+      ]
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "application",
+            "self-explanation",
+            "transfer",
+            "assessment-preparation"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "objectiveId": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "prompt",
+        "objectiveId"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/id"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "used",
+            "missing",
+            "not-relevant"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "version",
+        "status"
+      ]
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "missing-source",
+            "missing-locator",
+            "conflict",
+            "uncertainty",
+            "insufficient"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source": {
+          "$ref": "common.json#/$defs/id"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ]
+    }
+  }
+}

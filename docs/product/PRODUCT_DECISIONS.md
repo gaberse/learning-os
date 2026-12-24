@@ -108,3 +108,20 @@ La Product Owner expresó el 24 de diciembre de 2026 la intención de explorar s
 ## Aprobación de las métricas
 
 La Product Owner aprobó explícitamente KPI-001 a KPI-010 para LOS-002. Aprobó Weekly Demonstrated Learning (WDL) como métrica principal del producto y dispuso establecer líneas base para WDL y eficiencia de estudio antes de fijar metas numéricas. Los métodos de cálculo siguen sujetos a especificación. Consulta el [registro canónico de métricas](SUCCESS_METRICS.md).
+
+## Procesamiento de aprendizaje y skills
+
+Producto y Arquitectura aprobaron D01–D10 para [LOS-011](https://github.com/gaberse/learning-os/issues/11). Los IDs de taller se limitan a LOS-011. Los PDR son los identificadores de producto permanentes. El [contrato experimental](../contracts/learning-processing/SPECIFICATION.md) registra su aplicación y verificación.
+
+| ID | Taller | Decisión aprobada |
+| --- | --- | --- |
+| PDR-042 | D01 | Separar contexto autorizado, solicitud y candidata versionados. Mantener expediente de importación y reporte locales. Intento, recibo, candidata, revisión, aprobación, publicación, cuaderno y evidencia tienen responsabilidades independientes. |
+| PDR-043 | D02 | Evaluar JSON Schema 2020-12 como perfil canónico local, con catálogo, versiones, compatibilidad, migración, límites y diagnósticos. Las proyecciones de proveedor se subordinan al contrato. |
+| PDR-044 | D03 | Skill portable declarativa, manifiesto de Learning OS, instrucciones, referencias, idiomas, recursos, fixtures y rúbrica. Sin ejecución remota de scripts en el perfil inicial. Las guardas siguen en la aplicación. |
+| PDR-045 | D04 | Toda unidad publicable incluye alcance, objetivos, Cornell, conceptos, síntesis, recuperación, procedencia, cobertura, faltantes e incertidumbres. La insuficiente es borrador. Los ejercicios y sus respuestas modelo son material de estudio. |
+| PDR-046 | D05 | Publicación completa o parcial requiere contrato válido, mínimo suficiente, permisos, dependencias y aprobación exacta de modalidad y revisión. Faltantes y conflictos visibles. Excluir contenido restringido exige nueva revisión. Preservar KPI-001 y KPI-002. |
+| PDR-047 | D06 | Separar procedencia de sustento. Identificar afirmaciones que requieren revisión semántica y conservar versiones, localizadores, contradicciones y límites de extracción. |
+| PDR-048 | D07 | Conservar original y transformaciones autorizados. Aceptar JSON íntegro o un bloque inequívoco y evaluar el envoltorio observado. Rechazar ambigüedad, alteración silenciosa y correlación ajena. Retención definitiva sujeta a ADR-0003 y LOS-013. |
+| PDR-049 | D08 | Un importador local compartido, con validaciones separadas, identidades locales, reimportación idempotente y revalidación ante cambios materiales. Preservar la vigente y el trabajo personal autorizado ante fallo. |
+| PDR-050 | D09 | Protocolo E1–E7 con materiales sintéticos y comparación manual de ChatGPT y Claude. Integraciones, cuentas personales, datos reales y cargos quedan fuera del experimento. |
+| PDR-051 | D10 | Contratos independientes de motores, plataformas, asistentes e infraestructura. Preservar identidad, historial, permisos y posibilidad futura de sincronización. Learning OS Cloud permanece posterior al MVP Core, pendiente en LOS-013. |
