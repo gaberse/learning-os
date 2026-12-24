@@ -6,7 +6,7 @@ La Product Owner aprobó PDR-001 a PDR-007 para [LOS-002](https://github.com/gab
 | --- | --- | --- |
 | PDR-001 | Admitir espacios académicos y autodirigidos desde el primer uso, con institución y periodo académicos opcionales. | Detalle de campos y flujos. |
 | PDR-002 | Conservar revisiones de los apuntes generados por IA y ofrecer una copia personal editable. Reprocesar conserva las ediciones y anotaciones personales sin sobrescribirlas silenciosamente. | Interacción y almacenamiento de revisiones. |
-| PDR-003 | Priorizar web de escritorio y web adaptable en el MVP. Las aplicaciones móviles React Native quedan para incrementos posteriores. | Expo, Community CLI y módulos selectivos siguen en evaluación. [ADR-0001](../adr/0001-mobile-framework.md) |
+| PDR-003 | Priorizar web de escritorio y web adaptable en el MVP. Las aplicaciones móviles React Native quedan para incrementos posteriores. | La selección móvil posterior y sus condiciones se registran en [ADR-0001](../adr/0001-mobile-framework.md). |
 | PDR-004 | Incluir tutoría contextual durante el estudio además del procesamiento de materiales. Mantener BYOAI Subscription y un flujo manual sin API de pago obligatoria. | Elegibilidad, MCP y modalidades oficiales de acceso directo. [ADR-0002](../adr/0002-ai-access.md) |
 | PDR-005 | Incluir gestión académica configurable en el MVP. | Reglas específicas de aceptación y configuraciones del piloto. |
 | PDR-006 | Diseñar una aplicación personal con posibilidad de distribución a otras personas, espacios independientes, aislamiento y portabilidad. | Licencia, modelo comercial y mecanismo de distribución. |
@@ -55,6 +55,12 @@ La Product Owner aprobó la opción B para C01–C06. La [trazabilidad de alcanc
 | PDR-026 | C04 | Evaluaciones y ponderaciones configurables, obligaciones calificadas o no y vinculadas o independientes, tareas personales, fechas y estados diferenciados, cumplimiento con evidencia. | Sin gestión de equipos, dependencias avanzadas ni LMS automático. KPI-009 conserva su universo. |
 | PDR-027 | C05 | Identidad e historial de fuentes, versión exacta, permisos independientes de almacenamiento, respaldo y transferencia, dependencias de derivados, revalidación previa, revocación por propósito y conservación solo autorizada. Bloquear operaciones con autorización indeterminada. | Disponibilidad, autorización y retención se evalúan por separado. Sin garantía de versiones externas ni recuperación retroactiva, gobernanza empresarial, clasificación avanzada o automatización compleja de retención. Mecanismos de seguridad y eliminación pendientes. |
 | PDR-028 | C06 | Workspace → Course → Session con institución y período opcionales. Cero, una o varias unidades por sesión, creación manual o asistida, fuentes con contexto temático por curso o sesión y conceptos reutilizables en el workspace. Navegar y consultar progreso por unidad y sesión. | Sin jerarquías arbitrarias, múltiples padres ni carpetas ilimitadas. No duplicar sesiones, evidencia ni denominadores. Operación de sesión procesada, agregación y navegación pendientes. |
+
+## Estrategia multiplataforma
+
+| ID | Decisión aprobada | Aspectos pendientes |
+| --- | --- | --- |
+| PDR-029 | Web, escritorio instalable y móvil. MVP web primero con React y TypeScript. Escritorio y móvil son incrementos posteriores sin orden relativo. Núcleo TypeScript independiente de plataforma y reutilización de la interfaz web en escritorio cuando sea viable. Mantener local-first, Modular Monolith, Clean Architecture y Ports & Adapters. El recorrido base opera sin backend obligatorio ni sincronización automática. | La Product Owner seleccionó Community CLI para móvil en [ADR-0001](../adr/0001-mobile-framework.md), con revisión de Arquitectura aprobada con condiciones y validación experimental incompleta. La implementación y la liberación móvil no están autorizadas y se siguen en [#20](https://github.com/gaberse/learning-os/issues/20). El framework de escritorio se evaluará por separado en [#21](https://github.com/gaberse/learning-os/issues/21). |
 
 ## Aprobación de las métricas
 

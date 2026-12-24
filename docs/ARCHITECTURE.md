@@ -6,9 +6,13 @@ La arquitectura usa la [SRS v0.3](requirements/SRS.md) y el [modelo de dominio](
 
 ## Recorrido base
 
-El MVP prioriza web de escritorio y adaptable, con React como dirección. El cliente ejecuta el núcleo de aplicación y dominio. Estudia, edita, practica y prepara solicitudes offline con datos disponibles y autorizados. El estudiante entrega explícitamente un paquete permitido a un asistente externo y devuelve el resultado para validación, revisión y publicación local. La reconexión conserva los borradores sin enviarlos automáticamente. Una aplicación móvil React Native es futura.
+El MVP prioriza web de escritorio y adaptable, con React y TypeScript. El cliente ejecuta el núcleo de aplicación y dominio. Estudia, edita, practica y prepara solicitudes offline con datos disponibles y autorizados. El estudiante entrega explícitamente un paquete permitido a un asistente externo y devuelve el resultado para validación, revisión y publicación local. La reconexión conserva los borradores sin enviarlos automáticamente.
 
 Local-first admite servicios opcionales sin hacerlos necesarios para el recorrido manual. Persistencia operativa, respaldo y sincronización tienen responsabilidades distintas. El dispositivo puede guardar copias gestionadas y referencias externas, con identidad, disponibilidad y autorización diferenciadas. La durabilidad se evalúa en LOS-010.
+
+## Plataformas posteriores al MVP
+
+[PDR-029](product/PRODUCT_DECISIONS.md#estrategia-multiplataforma) extiende el roadmap con escritorio instalable y móvil. El núcleo TypeScript se conserva independiente de plataforma. Escritorio reutilizará la interfaz web cuando sea viable. La selección móvil y sus condiciones figuran en [ADR-0001](adr/0001-mobile-framework.md). Escritorio mantiene su propia evaluación tecnológica.
 
 ## Guía de revisión
 
@@ -20,4 +24,4 @@ Local-first admite servicios opcionales sin hacerlos necesarios para el recorrid
 
 ## Límites del alcance
 
-Las vistas son lógicas. El núcleo modular se ejecuta dentro del cliente y los adaptadores encapsulan plataformas y proveedores. El código compartido no comparte datos ni garantiza reutilización total. La custodia remota, el contrato final de intercambio, los mecanismos de identidad y persistencia y los controles en ejecución quedan pendientes. [ADR-0001](adr/0001-mobile-framework.md) y [ADR-0002](adr/0002-ai-access.md) conservan sus estados. Las decisiones del taller no modifican requisitos ni constituyen resultados de spikes.
+Las vistas son lógicas. El núcleo modular se ejecuta dentro del cliente y los adaptadores encapsulan plataformas y proveedores. El código compartido no comparte datos ni garantiza reutilización total. La custodia remota, el contrato final de intercambio, los mecanismos de identidad y persistencia y los controles en ejecución quedan pendientes. La integración con asistentes de IA se sigue en [ADR-0002](adr/0002-ai-access.md). Las decisiones del taller no modifican requisitos ni constituyen resultados de spikes.

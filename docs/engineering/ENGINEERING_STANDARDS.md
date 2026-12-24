@@ -39,7 +39,8 @@ Queda pendiente configurar verificaciones automatizadas de documentación, enlac
 
 | Tema | Seguimiento |
 | --- | --- |
-| Cliente móvil | Community CLI es la preferencia inicial. La comparación con Expo y módulos selectivos sigue pendiente. [ADR-0001](../adr/0001-mobile-framework.md) · [LOS-007](https://github.com/gaberse/learning-os/issues/7) |
+| Cliente móvil | Community CLI seleccionado por la Product Owner para el incremento posterior al MVP. Validación experimental, versión de producción y autorización de implementación pendientes. [ADR-0001](../adr/0001-mobile-framework.md) · [LOS-007](https://github.com/gaberse/learning-os/issues/7) · [#20](https://github.com/gaberse/learning-os/issues/20) |
+| Cliente instalable de escritorio | Framework pendiente de un spike separado posterior al MVP web. [PDR-029](../product/PRODUCT_DECISIONS.md#estrategia-multiplataforma) · [#21](https://github.com/gaberse/learning-os/issues/21) |
 | Acceso a IA y MCP | El requisito de evitar una API de pago obligatoria está aceptado. La elegibilidad y los mecanismos oficiales, permisos y contratos MCP siguen pendientes. La importación manual está prevista como alternativa. [ADR-0002](../adr/0002-ai-access.md) · [LOS-008](https://github.com/gaberse/learning-os/issues/8) · [LOS-009](https://github.com/gaberse/learning-os/issues/9) |
 | Datos y almacenamiento | Persistencia local web y móvil, sincronización, exportación e integración con iCloud y Google Drive. [LOS-010](https://github.com/gaberse/learning-os/issues/10) |
 | Web y herramientas | Cliente React independiente o interfaz universal, tooling del monorepo y distribución. Revisar durante la aprobación de la arquitectura. [LOS-013](https://github.com/gaberse/learning-os/issues/13) |
