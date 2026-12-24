@@ -8,7 +8,7 @@ La arquitectura usa la [SRS v0.3](requirements/SRS.md) y el [modelo de dominio](
 
 El MVP prioriza web de escritorio y adaptable, con React y TypeScript. El cliente ejecuta el núcleo de aplicación y dominio. Estudia, edita, practica y prepara solicitudes offline con datos disponibles y autorizados. El estudiante entrega explícitamente un paquete permitido a un asistente externo y devuelve el resultado para validación, revisión y publicación local. La reconexión conserva los borradores sin enviarlos automáticamente.
 
-Local-first admite servicios opcionales sin hacerlos necesarios para el recorrido manual. Persistencia operativa, respaldo y sincronización tienen responsabilidades distintas. El dispositivo puede guardar copias gestionadas y referencias externas, con identidad, disponibilidad y autorización diferenciadas. La durabilidad se evalúa en LOS-010.
+Local-first admite servicios opcionales sin hacerlos necesarios para el recorrido manual. Persistencia operativa, respaldo y sincronización tienen responsabilidades distintas. El dispositivo puede guardar copias gestionadas y referencias externas, con identidad, disponibilidad y autorización diferenciadas. La persistencia web sigue la dirección condicionada de [ADR-0003](adr/0003-local-first-storage.md). No se usan datos académicos reales hasta cumplir su puerta de protección.
 
 ## Plataformas posteriores al MVP
 

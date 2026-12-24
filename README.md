@@ -16,6 +16,7 @@ Documentación en español, identificadores técnicos en inglés. Este paquete i
 - [Calidad y seguridad](docs/QUALITY.md)
 - [ADR móvil](docs/adr/0001-mobile-framework.md)
 - [ADR integración IA](docs/adr/0002-ai-access.md)
+- [ADR persistencia local-first](docs/adr/0003-local-first-storage.md)
 
 ## Ingeniería
 

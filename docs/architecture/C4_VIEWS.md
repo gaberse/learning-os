@@ -75,7 +75,7 @@ flowchart LR
     web <-.->|"Sync separado si se aprueba"| sync
 ```
 
-El área remota muestra responsabilidades opcionales, no una topología aprobada. Gateway comprueba identidad, elegibilidad y alcance de una operación. Staging implica una decisión de custodia temporal, retención y eliminación. Sync reconcilia datos entre destinos autorizados y no participa por defecto en MCP, staging o en el recorrido base. LOS-008/009 probaron vías locales, sin validar esta área remota ni los costos ([ADR-0002](../adr/0002-ai-access.md)); LOS-010 evalúa sincronización y LOS-011 define contratos y skills.
+El área remota muestra responsabilidades opcionales, no una topología aprobada. Gateway comprueba identidad, elegibilidad y alcance de una operación. Staging implica una decisión de custodia temporal, retención y eliminación. Sync reconcilia datos entre destinos autorizados y no participa por defecto en MCP, staging o en el recorrido base. LOS-008/009 probaron vías locales, sin validar esta área remota ni los costos ([ADR-0002](../adr/0002-ai-access.md)); LOS-010 describió conflictos de sincronización sin validarla ([ADR-0003](../adr/0003-local-first-storage.md)) y LOS-011 define contratos y skills.
 
 Un servicio remoto no puede leer por sí mismo el almacén local desconectado. Cliente, gateway y proveedor deben contar con conexión y autorización para su tramo. La vuelta de la red no inicia solicitudes automáticamente. Ni MCP ni el gateway publican resultados. La ruta manual sigue disponible. [Flujo condicional](CRITICAL_FLOWS.md#variante-mcp-condicional)
 
